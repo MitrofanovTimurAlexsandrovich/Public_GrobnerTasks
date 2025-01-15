@@ -11,7 +11,7 @@ import pandas as pd
 
 from Config import *
 from Google import append_to_google_sheets
-from Calc import is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData
+from Calc import is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
 
 
 # Функция для записи данных в Excel в новый лист
@@ -175,38 +175,17 @@ for json_file in os.listdir(json_list_folder):
         # Вычисление объема памяти, использованного при вычислениях
         memory_used = memory_after - memory_before
 
-        # Определение единицы измерения
-        if (current/(1024 ** 2)) < 1:
-            intermediateCalculations_unit = "KB"
-            #intermediateCalculations_value *= 1024  # преобразуем в KB
-        elif (current/(1024 ** 2)) < 1024:
-            intermediateCalculations_unit = "MB"
-        else:
-            intermediateCalculations_unit = "GB"
-            #intermediateCalculations_value /= 1024  # преобразуем в GB
+
+        intermediateCalculations_unit = "MB"
+
 
         memoryRequirements_unit = intermediateCalculations_unit
 
-        computation_time_ms = end_time - start_time
+        computationTime_value = (end_time - start_time)/1000
 
-        intermediateCalculations_value = sum(len(poly.as_ordered_terms()) for poly in G)
+        computationTime_unit = "s"
 
-
-
-        # Определение единицы измерения (если время меньше 1 секунды, используем миллисекунды)
-        if computation_time_ms < 1000:
-            computationTime_unit = "ms"
-            computationTime_value = computation_time_ms
-        else:
-            # Если время больше 1 секунды, переводим в секунды
-            computation_time_s = computation_time_ms / 1000
-            computationTime_unit = "s"
-            computationTime_value = computation_time_s
-
-
-
-        computation_time_ms = (end_time - start_time) * 1000
-
+        intermediateCalculations_value = memory_used
 
 
         # Путь к файлу, где будет сохранена дата
@@ -352,11 +331,13 @@ for json_file in os.listdir(json_list_folder):
               "computationTime": {
                 "value": computationTime_value,
                 "unit": computationTime_unit,
+                "complexity": computationTime_complexity(computationTime_value),
                 "description": computationTime_description
               },
               "intermediateCalculations": {
                 "volume": intermediateCalculations_value,
                 "unit": intermediateCalculations_unit,
+                "complexity": intermediateCalculations_complexity(intermediateCalculations_value),
                 "description": intermediateCalculations_description
               },
               "memoryRequirements": {
