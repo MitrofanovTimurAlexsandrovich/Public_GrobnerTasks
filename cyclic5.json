@@ -1,0 +1,82 @@
+{
+    "taskId": "cyclic5",
+    "name": [
+        "cyclic n-roots",
+        "related"
+    ],
+    "description": "cyclic 5-roots problem",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 5,
+            "complexity": "high",
+            "description": "cyclic 5-roots problem"
+        },
+        "polynomialDegree": {
+            "type": "higher",
+            "maxDegree": 15,
+            "description": "-"
+        },
+        "equationSystem": {
+            "equationCount": 11,
+            "description": "-"
+        },
+        "coefficients": {
+            "type": "integer",
+            "rangeMin": 8,
+            "rangeMax": 15,
+            "description": "-"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "?",
+            "description": "Идеал не симметричен"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": 52.47472143173218,
+            "unit": "ms",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": 102,
+            "unit": "KB",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": 27.75137424468994,
+            "unit": "KB",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "high",
+            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 11 полиномов"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "mathematicalPhysics",
+        "subCategories": "-",
+        "tags": [
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder"
+        ],
+        "description": "-"
+    },
+    "metadata": {
+        "createdAt": "2025-01-12T20:58:56.141287Z",
+        "updatedAt": "2025-01-14T18:06:49.789391Z",
+        "author": "Editors отсутствует",
+        "version": "?"
+    }
+}

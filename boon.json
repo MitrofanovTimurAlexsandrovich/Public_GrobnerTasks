@@ -1,0 +1,74 @@
+{
+    "taskId": "boon",
+    "name": [
+        "miscellaneous"
+    ],
+    "description": "neurophysiology, posted by Sjirk Boon",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 6,
+            "complexity": "high",
+            "description": "neurophysiology, posted by Sjirk Boon"
+        },
+        "polynomialDegree": {
+            "type": "higher",
+            "maxDegree": 4,
+            "description": "-"
+        },
+        "equationSystem": {
+            "equationCount": 6,
+            "description": "-"
+        },
+        "coefficients": {
+            "type": "integer",
+            "rangeMin": 3,
+            "rangeMax": 4,
+            "description": "-"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "-",
+            "description": "Идеал не симметричен"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": 1.9893200397491455,
+            "unit": "ms",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": 17,
+            "unit": "KB",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": 0.6604223251342773,
+            "unit": "KB",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "high",
+            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 6 полиномов"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "mathematicalPhysics",
+        "subCategories": "-",
+        "tags": [
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder",
+            "nonlinear"
+        ],
+        "description": "-"
+    },
+    "metadata": {
+        "createdAt": "2025-01-14T18:19:06.829687Z",
+        "updatedAt": "2025-01-14T19:12:00.240379Z",
+        "author": "Editors отсутствует",
+        "version": "?"
+    }
+}

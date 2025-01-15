@@ -1,0 +1,72 @@
+{
+    "taskId": "chandra4",
+    "name": [
+        "chandra"
+    ],
+    "description": "The Chandrasekhar H-Equation for n=4",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 4,
+            "complexity": "medium",
+            "description": "The Chandrasekhar H-Equation for n=4"
+        },
+        "polynomialDegree": {
+            "type": "higher",
+            "maxDegree": 8,
+            "description": "-"
+        },
+        "equationSystem": {
+            "equationCount": 4,
+            "description": "-"
+        },
+        "coefficients": {
+            "type": "integer",
+            "rangeMin": 4,
+            "rangeMax": 8,
+            "description": "-"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "-",
+            "description": "Идеал не симметричен"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": 0.08266830444335938,
+            "unit": "ms",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": 36,
+            "unit": "KB",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": 0.12270736694335938,
+            "unit": "KB",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "medium",
+            "description": "Редукция требует умеренных вычислительных ресурсов, базис содержит 4 полиномов"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "mathematicalPhysics",
+        "subCategories": "-",
+        "tags": [
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear"
+        ],
+        "description": "-"
+    },
+    "metadata": {
+        "createdAt": "2025-01-12T20:53:33.523615Z",
+        "updatedAt": "2025-01-14T19:12:01.846309Z",
+        "author": "J. Fleischer,\n  J. Grabmeier, F.W. Hehl and W. Kuechlin.  Pages 102-116\n  World Scientific Publishing, 1995.\n\nS. Chandrasekhar: \"Radiative Transfer\", Dover, NY, 1960.\n\nC.T. Kelley: \"Solution of the Chandrasekhar H-equation by Newton's method\".\n  J. Math. Phys., 21 (1980), pp. 1625-1628.\n\nJorge J. More': \"A collection of nonlinear model problems\"\n  in: \"Computational Solution of Nonlinear Systems of Equations\",\n  Editors: Eugene L. Allgower and Kurt Georg.  Pages 723-762.\n  Lectures in Applied Mathematics, Volume 26, AMS, 1990.",
+        "version": "?"
+    }
+}
