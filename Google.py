@@ -13,7 +13,7 @@ def authorize_google_api(credentials_file):
 
 
 # Функция для добавления данных в Google Sheets
-def append_to_google_sheets(credentials_file, spreadsheet_url, sheet_name, excel_file):
+def append_to_google_sheets(credentials_file, spreadsheet_url, excel_file, sheet_name="From JSON"):
     try:
         # Авторизация
         client = authorize_google_api(credentials_file)
