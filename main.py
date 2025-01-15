@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 import tracemalloc
 import pandas as pd
+from openpyxl import load_workbook
 
 
 
@@ -14,25 +15,34 @@ from Google import append_to_google_sheets
 from Calc import is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
 
 
-# Функция для записи данных в Excel в новый лист
-def append_to_excel_new_sheet(file_path, data, sheet_name):
+
+def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
     try:
         # Преобразуем данные в DataFrame
         df = pd.DataFrame([data], columns=[
             "Task ID", "Variables", "Equations", "Groebner Basis"
         ])
 
-        # Проверяем, существует ли файл
         if os.path.exists(file_path):
-            # Открываем ExcelWriter в режиме добавления
-            with pd.ExcelWriter(file_path, mode="a", if_sheet_exists="replace", engine="openpyxl") as writer:
-                df.to_excel(writer, index=False, sheet_name=sheet_name)
+            # Загружаем существующий файл
+            with pd.ExcelWriter(file_path, engine="openpyxl", mode="a", if_sheet_exists="overlay") as writer:
+                # Проверяем, существует ли указанный лист
+                if sheet_name in writer.book.sheetnames:
+                    # Получаем указанный лист
+                    sheet = writer.book[sheet_name]
+                    # Определяем номер следующей свободной строки
+                    start_row = sheet.max_row
+                    # Записываем данные без заголовков на следующую строку
+                    df.to_excel(writer, index=False, sheet_name=sheet_name, header=False, startrow=start_row)
+                else:
+                    # Создаем новый лист, если его нет
+                    df.to_excel(writer, index=False, sheet_name=sheet_name)
         else:
-            # Создаем новый файл
+            # Если файл не существует, создаем его
             with pd.ExcelWriter(file_path, engine="openpyxl") as writer:
                 df.to_excel(writer, index=False, sheet_name=sheet_name)
 
-        print(f"Данные успешно записаны в лист '{sheet_name}' файла: {file_path}")
+        print(f"Данные успешно добавлены в лист '{sheet_name}' файла: {file_path}")
     except Exception as e:
         print(f"Ошибка при записи данных в Excel: {e}")
 
@@ -372,11 +382,8 @@ for json_file in os.listdir(json_list_folder):
             ", ".join(str(len(G)))
         ]
 
-        # Название листа Excel
-        sheet_name = taskID
-
         # Записываем данные в новый лист Excel
-        append_to_excel_new_sheet(excel_file, data_row, sheet_name)
+        append_to_excel_new_sheet(excel_file, data_row)
 
         # Преобразование в JSON строку
         json_string = json.dumps(data, indent=4, ensure_ascii=False)
@@ -389,5 +396,5 @@ for json_file in os.listdir(json_list_folder):
 
 
         # Записываем данные в Google Sheets
-        append_to_google_sheets(credentials_path, google_sheet_name, sheet_name, excel_file)
+        append_to_google_sheets(credentials_path, google_sheet_name, excel_file)
 
