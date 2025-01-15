@@ -82,7 +82,7 @@ def get_or_create_date(file_name, date_storage_path):
     return created_date
 
 def VarCountDiff(number_of_vars):
-    if number_of_vars < 4:
+    if number_of_vars <= 4:
         return "small system"
     elif 5 <= number_of_vars <= 7:
         return "medium system"

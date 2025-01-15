@@ -8,7 +8,7 @@ import tracemalloc
 import pandas as pd
 from openpyxl import load_workbook
 
-
+print("Hi Timur")
 
 from Config import *
 from Google import append_to_google_sheets
@@ -20,7 +20,7 @@ def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
     try:
         # Преобразуем данные в DataFrame
         df = pd.DataFrame([data], columns=[
-            "Task ID", "Variables", "Equations", "Groebner Basis"
+            "Task ID", "Количество переменных", "Степень полиномов", "Требования к памяти", "Время вычислений"
         ])
 
         if os.path.exists(file_path):
@@ -377,9 +377,10 @@ for json_file in os.listdir(json_list_folder):
         # Формируем строку данных для записи
         data_row = [
             taskID,
-            ", ".join(vars_list),
-            ", ".join(equations),
-            ", ".join(str(len(G)))
+            VarCountDiff(variableCount),
+            polynomialDegree_complexity,
+            computationTime_complexity(computationTime_value),
+            intermediateCalculations_complexity(intermediateCalculations_value)
         ]
 
         # Записываем данные в новый лист Excel
