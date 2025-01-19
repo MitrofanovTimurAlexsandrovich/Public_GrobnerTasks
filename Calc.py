@@ -123,3 +123,17 @@ def intermediateCalculations_complexity(intermediateCalculations_value):
     else:
         return 'big system'
 
+def groebnerBasisReduction(len_g, max_degree):
+    # Оценка сложности ?
+    if len_g <= 2 or max_degree <= 2:
+        groebnerBasisReduction_complexity = 'low'
+        groebnerBasisReduction_description = 'Редукция требует малых вычислительных ресурсов, базис содержит ' + str(len_g) + ' полиномов'
+    elif len_g <= 5 or max_degree <= 3:
+        groebnerBasisReduction_complexity = 'medium'
+        groebnerBasisReduction_description = 'Редукция требует умеренных вычислительных ресурсов, базис содержит ' + str(len_g) + ' полиномов'
+    else:
+        groebnerBasisReduction_complexity = 'high'
+        groebnerBasisReduction_description = 'Редукция требует больших вычислительных ресурсов, базис содержит ' + str(len_g) + ' полиномов'
+
+    return groebnerBasisReduction_description, groebnerBasisReduction_complexity
+

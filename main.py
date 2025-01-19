@@ -11,7 +11,7 @@ from openpyxl import load_workbook
 
 from Config import *
 from Google import append_to_google_sheets
-from Calc import is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
+from Calc import groebnerBasisReduction, is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
 
 
 
@@ -221,16 +221,7 @@ for json_file in os.listdir(json_list_folder):
             default=0
         )
 
-        # Оценка сложности ?
-        if len(G) <= 2 or max_degree <= 2:
-            complexity = 'low'
-            groebnerBasisReduction_description = 'Редукция требует малых вычислительных ресурсов, базис содержит ' + str(len(G)) + ' полиномов'
-        elif len(G) <= 5 or max_degree <= 3:
-            complexity = 'medium'
-            groebnerBasisReduction_description = 'Редукция требует умеренных вычислительных ресурсов, базис содержит ' + str(len(G))+ ' полиномов'
-        else:
-            complexity = 'high'
-            groebnerBasisReduction_description = 'Редукция требует больших вычислительных ресурсов, базис содержит ' + str(len(G)) + ' полиномов'
+        groebnerBasisReduction_description, groebnerBasisReduction_complexity = groebnerBasisReduction(len(G), max_degree)
 
         polynomialDegree_maxDegree = max_degree
 

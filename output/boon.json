@@ -1,0 +1,77 @@
+{
+    "taskId": "boon",
+    "name": [
+        "miscellaneous"
+    ],
+    "description": "neurophysiology, posted by Sjirk Boon",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 6,
+            "complexity": "medium system",
+            "description": "neurophysiology, posted by Sjirk Boon"
+        },
+        "polynomialDegree": {
+            "type": "higher",
+            "maxDegree": 4,
+            "complexity": "big system",
+            "description": "-"
+        },
+        "equationSystem": {
+            "equationCount": 6,
+            "description": "-"
+        },
+        "coefficients": {
+            "type": "integer",
+            "rangeMin": 3,
+            "rangeMax": 4,
+            "description": "-"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "-",
+            "description": "Идеал не симметричен"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": 0.004446009397506714,
+            "unit": "s",
+            "complexity": "small system",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": 4.8828125,
+            "unit": "MB",
+            "complexity": "small system",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": 0.661005973815918,
+            "unit": "MB",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "-",
+            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 6 полиномов"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "mathematicalPhysics",
+        "subCategories": "-",
+        "tags": [
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder",
+            "nonlinear"
+        ],
+        "description": "-"
+    },
+    "metadata": {
+        "createdAt": "2025-01-19T08:18:38.369550Z",
+        "updatedAt": "2025-01-19T08:39:46.386205Z",
+        "author": "Editors отсутствует",
+        "version": "?"
+    }
+}
