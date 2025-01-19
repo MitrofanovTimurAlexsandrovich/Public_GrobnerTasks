@@ -5,8 +5,8 @@ import os
 project_root = os.path.dirname(os.path.abspath(__file__))
 
 
-json_list_folder = os.path.join(project_root, 'first')
-
+json_list_folder = os.path.join(project_root, 'input')
+json_list_output_folder = os.path.join(project_root, 'output')
 files_list_folder = os.path.join(project_root, "/site")
 poly_file_path = os.path.join(project_root, "poly_exmpl.json")
 excel_file = os.path.join(project_root, "JSON.xlsx")
