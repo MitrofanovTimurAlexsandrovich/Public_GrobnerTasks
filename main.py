@@ -8,7 +8,6 @@ import tracemalloc
 import pandas as pd
 from openpyxl import load_workbook
 
-print("Hi Timur")
 
 from Config import *
 from Google import append_to_google_sheets
