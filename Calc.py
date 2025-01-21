@@ -108,6 +108,8 @@ def polynomialDegreeData(max_degree):
     return polynomialDegree_type, polynomialDegree_complexity
 
 def computationTime_complexity(computationTime_value):
+    if computationTime_value == "Н/Д":
+        return "Н/Д"
     if computationTime_value < 1:
         return 'small system'
     elif 1 <= computationTime_value <= 60:
@@ -116,6 +118,8 @@ def computationTime_complexity(computationTime_value):
         return 'big system'
 
 def intermediateCalculations_complexity(intermediateCalculations_value):
+    if intermediateCalculations_value == "Н/Д":
+        return "Н/Д"
     if intermediateCalculations_value < 100:
         return 'small system'
     elif 100 <= intermediateCalculations_value <= 1024:
