@@ -1,5 +1,5 @@
 import os
-
+from ginv.monom import *
 
 # Путь к корневой папке проекта (где находится скрипт main.py)
 project_root = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +12,7 @@ poly_file_path = os.path.join(project_root, "poly_exmpl.json")
 excel_file = os.path.join(project_root, "JSON.xlsx")
 
 
-orders = ["lex", "grlex", "grevlex"]
+orders = [['G.algorithm2(eqs)', 'Monom.TOPdeglex'] , ['G.algorithm1(eqs)', 'Monom.TOPlex']]
 
 
 

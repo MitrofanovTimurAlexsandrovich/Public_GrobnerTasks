@@ -14,12 +14,34 @@ from Google import append_to_google_sheets
 from Calc import groebnerBasisReduction, is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
 
 
+from ginv.monom import *
+from ginv.poly import *
+from ginv.gb import *
+
+
+import re
+
+
+from memory_profiler import memory_usage
+
+def init(variables, order = Monom.TOPdeglex):
+  #variables = ['x1', 'x2', 'x3', 'x4', 'x5']
+  Monom.init(variables)
+  Monom.variables = variables.copy()
+  Monom.zero = Monom(0 for _ in Monom.variables)
+  Monom.cmp = order
+  for i in range(len(Monom.variables)):
+    p = Poly()
+    p.append([Monom(0 if l != i else 1 for l in range(len(Monom.variables))), 1])
+    globals()[Monom.variables[i]] = p
+
 
 def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
     try:
         # Преобразуем данные в DataFrame
         new_data = pd.DataFrame([data], columns=[
-            "Task ID", "Сложность по переменным", "Количество перменных", "Сложность по степенени полиномов", "Сложность по требованию к памяти", "Сложность по времени вычислений"
+            "Task ID", "Сложность по переменным", "Количество переменных", "Сложность по степенени полиномов",
+            "Сложность по требованию к памяти", "Сложность по времени вычислений"
         ])
 
         if os.path.exists(file_path):
@@ -32,8 +54,13 @@ def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
 
                     # Проверяем, существует ли строка с таким Task ID
                     if new_data["Task ID"][0] in sheet["Task ID"].values:
-                        # Обновляем данные строки с этим Task ID
-                        sheet.loc[sheet["Task ID"] == new_data["Task ID"][0], :] = new_data.values[0]
+                        # Получаем индекс строки с данным Task ID
+                        index = sheet.index[sheet["Task ID"] == new_data["Task ID"][0]].tolist()[0]
+
+                        # Обновляем только те данные, которые не равны "Н/Д"
+                        for col in new_data.columns:
+                            if new_data.at[0, col] != "Н/Д":
+                                sheet.at[index, col] = new_data.at[0, col]
                     else:
                         # Добавляем новую строку, если Task ID отсутствует
                         sheet = pd.concat([sheet, new_data], ignore_index=True)
@@ -66,69 +93,66 @@ with open(poly_file_path, 'r', encoding='utf-8') as poly_file:
 # Перебор всех JSON файлов в папке first
 for json_file in os.listdir(json_list_folder):
 
-    print(f"Подсчёт переменных для файла {json_file}!")
-
-    equations = []
-    vars_list = []
-    min_degrees = "Н/Д"
-    max_degrees = "Н/Д"
-    vars = "Н/Д"
-    taskID = "Н/Д"
-    name = "Н/Д" # из poly
-    description = "Н/Д" # из poly
-
-    variableCount = "Н/Д"
-    complexity = "Н/Д"
-    structuralComplexity_description = "Н/Д"
-
-    polynomialDegree_type = "Н/Д"
-    polynomialDegree_maxDegree = "Н/Д"
-    polynomialDegree_description = "Н/Д"
-
-    equationSystem_equationCount = "Н/Д"
-    equationSystem_description = "Н/Д"
-
-    coefficients_type = "Н/Д"
-    coefficients_rangeMin = "Н/Д"
-    coefficients_rangeMax = "Н/Д"
-    coefficients_description = "Н/Д"
-
-
-    "из поли файла"
-    hasSymmetry_symmetric = False
-    hasSymmetry_symmetryType = "Н/Д"
-    hasSymmetry_description = "Н/Д"
-
-    computationTime_value = "Н/Д"
-    computationTime_unit = "Н/Д"
-    computationTime_description = "Н/Д"
-
-    intermediateCalculations_value = "Н/Д"
-    intermediateCalculations_unit = "Н/Д"
-    intermediateCalculations_description = 'Объем промежуточных вычислений при построении базиса'
-
-    memoryRequirements_value = "Н/Д"
-    memoryRequirements_unit = "Н/Д"
-    memoryRequirements_description = 'Пиковое использование памяти во время вычислений'
-
-    groebnerBasisReduction_complexity = "Н/Д"
-    groebnerBasisReduction_description = "Н/Д"
-
-    thematicClassification_mainCategory = "Н/Д"
-    thematicClassification_subCategory = "Н/Д"
-    thematicClassification_tags = []
-    thematicClassification_description = "Н/Д"
-
-    metadata_createdAt = "Н/Д"
-    metadata_updatedAt = "Н/Д"
-    metadata_author = "Н/Д"
-    metadata_version = "Н/Д"
-
-
-    polynomialDegree_complexity = "Н/Д"
-
-
     if json_file.endswith('.json'):
+        print(f"Подсчёт переменных для файла {json_file}!")
+
+        equations = []
+        vars_list = []
+        min_degrees = "Н/Д"
+        max_degrees = "Н/Д"
+        vars = "Н/Д"
+        taskID = "Н/Д"
+        name = "Н/Д"  # из poly
+        description = "Н/Д"  # из poly
+
+        variableCount = "Н/Д"
+        complexity = "Н/Д"
+        structuralComplexity_description = "Н/Д"
+
+        polynomialDegree_type = "Н/Д"
+        polynomialDegree_maxDegree = "Н/Д"
+        polynomialDegree_description = "Н/Д"
+
+        equationSystem_equationCount = "Н/Д"
+        equationSystem_description = "Н/Д"
+
+        coefficients_type = "Н/Д"
+        coefficients_rangeMin = "Н/Д"
+        coefficients_rangeMax = "Н/Д"
+        coefficients_description = "Н/Д"
+
+        "из поли файла"
+        hasSymmetry_symmetric = False
+        hasSymmetry_symmetryType = "Н/Д"
+        hasSymmetry_description = "Н/Д"
+
+        computationTime_value = "Н/Д"
+        computationTime_unit = "sec"
+        computationTime_description = "Н/Д"
+
+        intermediateCalculations_value = "Н/Д"
+        intermediateCalculations_unit = "Н/Д"
+        intermediateCalculations_description = 'Объем промежуточных вычислений при построении базиса'
+
+        memoryRequirements_value = "Н/Д"
+        memoryRequirements_unit = "Н/Д"
+        memoryRequirements_description = 'Пиковое использование памяти во время вычислений'
+
+        groebnerBasisReduction_complexity = "Н/Д"
+        groebnerBasisReduction_description = "Н/Д"
+
+        thematicClassification_mainCategory = "Н/Д"
+        thematicClassification_subCategory = "Н/Д"
+        thematicClassification_tags = []
+        thematicClassification_description = "Н/Д"
+
+        metadata_createdAt = "Н/Д"
+        metadata_updatedAt = "Н/Д"
+        metadata_author = "Н/Д"
+        metadata_version = "Н/Д"
+
+        polynomialDegree_complexity = "Н/Д"
+
         json_path = os.path.join(json_list_folder, json_file)
         base_name = os.path.splitext(json_file)[0]  # Имя без расширения
         taskID = base_name
@@ -138,6 +162,7 @@ for json_file in os.listdir(json_list_folder):
             json_data = json.load(file)
             equations = json_data.get("equations", [])
             vars_list = json_data.get("variables", [])
+            print(vars_list)
             vars = " ".join(vars_list)
 
             # print(f"\n--- Содержимое файла {json_file} ---")
@@ -264,45 +289,32 @@ if choice == 1:
         # Проверяем, существует ли соответствующий JSON файл
         if os.path.join(json_list_folder, f'{task_id}.json'):
 
+            # задача используемых переменных (статическое поле класса Моном)
+            variables = vars_list
+            init(variables)  # нужно вызывать инит
 
-            for i in range(variableCount):
-                sp.var(vars_list[i])
-            polynomials = [poly.replace('^', '**') for poly in equations]
-            #polynomials = [symbols(poly) for poly in polynomials]
+            eqs = []
+            for eq in equations:
+                eqs.append(eval(eq.replace('^', '**')))
 
-            print(equations)
-            print(polynomials)
-            print(eval(polynomials[0]))
+
+
+            G = GB()
 
             # Замер использования памяти до вычислений
             process = psutil.Process(os.getpid())
             memory_before = process.memory_info().rss / (1024 ** 2)  # память в MB
 
-            start_time = time.time()
 
-            # Начало мониторинга пикового использования памяти
-            tracemalloc.start()
 
-            # Вычисление базиса Гребнера с respect to x, y, z
-            G = sp.groebner(polynomials, sp.symbols(vars_list), order='lex')
+            G.algorithm2(eqs)
 
-           # Завершение мониторинга пикового использования памяти
-            current,peak = tracemalloc.get_traced_memory()
+
+
+            # Завершение мониторинга пикового использования памяти
+            current, peak = tracemalloc.get_traced_memory()
             tracemalloc.stop()
-            memoryRequirements_value = peak/(1024 ** 2) # память в MB
-
-            end_time = time.time()
-
-            # Проверка на симметрию
-            variables = sp.symbols(vars_list)
-            is_symmetric = is_symmetric_ideal(G, variables)
-
-            hasSymmetry_symmetric = is_symmetric
-            if (is_symmetric == False):
-                hasSymmetry_description = 'Идеал не симметричен'
-            else:
-                hasSymmetry_description = '-'
-
+            memoryRequirements_value = peak / (1024 ** 2)  # память в MB
 
             # Замер использования памяти после вычислений
             memory_after = process.memory_info().rss / (1024 ** 2)  # память в MB
@@ -310,17 +322,37 @@ if choice == 1:
             # Вычисление объема памяти, использованного при вычислениях
             memory_used = memory_after - memory_before
 
+            computationTime_value = G.time
 
             intermediateCalculations_unit = "MB"
 
-
-            memoryRequirements_unit = intermediateCalculations_unit
-
-            computationTime_value = (end_time - start_time)/1000
-
-            computationTime_unit = "s"
-
             intermediateCalculations_value = memory_used
+
+            # вывод базиса
+            print('Grobner Basis:')
+            print(G)
+            print(", ".join(str(g.lm()) for g in G))  # вывод старших степеней
+            print("crit1 =", G.crit1, "crit2 =", G.crit2)
+            print("time %.6f" % G.time)  # вывод времени вычислений
+
+            polies = []
+
+            for poly in G:
+                poly = str(poly)
+                polies.append(sp.sympify(poly))
+
+            # Проверка на симметрию
+            variables = sp.symbols(vars_list)
+            is_symmetric = is_symmetric_ideal(polies, variables) #Сломалось после перехода на новую систему вычислений
+            
+
+            hasSymmetry_symmetric = is_symmetric
+            if (is_symmetric == False):
+                hasSymmetry_description = 'Идеал не симметричен'
+            else:
+                hasSymmetry_description = '-'
+                
+
 
 
             # Путь к файлу, где будет сохранена дата
@@ -329,13 +361,12 @@ if choice == 1:
             metadata_createdAt = get_or_create_date(taskID, date_file)
 
 
-
             # Вычисление максимальной степени полиномов
             max_degree = max(
                 [
                     poly.as_poly().total_degree()
-                    for poly in G
-                    if poly.is_polynomial  # Проверяем, является ли выражение полиномом
+                    for poly in polies
+                    if poly.is_polynomial  # Проверяем, является ли выражение полиномом #Сломалось после перехода на новую систему вычислений
                 ],
                 default=0
             )
@@ -344,12 +375,13 @@ if choice == 1:
 
             polynomialDegree_maxDegree = max_degree
 
+
             equationSystem_equationCount = len(G)
 
             # Определение типа коэффициентов в базисе
             coefficients_type = 'integer'
-            for poly in G:
-                poly_type = coefficient_type(poly, G[0])
+            for poly in polies:
+                poly_type = coefficient_type(poly, polies[0])
                 if poly_type == 'fractional':
                     coefficients_type = 'fractional'
                     break
@@ -359,23 +391,37 @@ if choice == 1:
 
             MAXMAX = []
             for order in orders:
-                # Вычисляем базис Грёбнера
-                GB = sp.groebner(polynomials, order=order)
+
+                eqs = []
+                for eq in equations:
+                    eqs.append(eval(eq.replace('^', '**')))
+
+                G = GB()
+
+                G.algorithm2(eqs)
+
+                polies = []
+
+                for poly in G:
+                    poly = str(poly)
+                    polies.append(sp.sympify(poly))
+
 
                 # Определяем минимальные и максимальные степени по категориям
-                max_degrees, min_degrees = get_min_max_degrees(GB)
+                max_degrees, min_degrees = get_min_max_degrees(polies)
 
                 MAXMAX.append(max(max_degrees.values()))
 
 
             print(MAXMAX)
-            print(get_min_max_degrees(GB))
+            print(get_min_max_degrees(polies))
             coefficients_rangeMax = max(MAXMAX)  # Максимальное значение из MAXMAX
             coefficients_rangeMin = min(MAXMAX)  # Минимальное значение из MAXMAX
 
             groebnerBasisReduction_complexity = complexity
 
             thematicClassification_mainCategory = "mathematicalPhysics"
+
 
             # Оценка основной категории на основе степени
             if max_degree > 3:
@@ -389,8 +435,9 @@ if choice == 1:
             else:
                 thematicClassification_mainCategory = "cryptography"  # Можно использовать в криптографии для малых систем
 
+
             # Пример классификации на основе типов полиномов (например, наличие квадратов и кубов)
-            for poly in G:
+            for poly in polies:
                 if any(isinstance(term, sp.Mul) and len(term.args) > 1 for term in poly.as_ordered_terms()):
                     thematicClassification_tags.append("nonlinear")
                 if any(isinstance(term, sp.Pow) and term.exp > 1 for term in poly.as_ordered_terms()):
@@ -496,8 +543,8 @@ if choice == 1:
                 VarCountDiff(variableCount),
                 variableCount,
                 polynomialDegree_complexity,
+                intermediateCalculations_complexity(intermediateCalculations_value),
                 computationTime_complexity(computationTime_value),
-                intermediateCalculations_complexity(intermediateCalculations_value)
             ]
 
             # Записываем данные в новый лист Excel
@@ -515,4 +562,5 @@ if choice == 1:
 
             # Записываем данные в Google Sheets
             append_to_google_sheets(credentials_path, google_sheet_name, excel_file)
+
 

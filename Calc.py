@@ -118,6 +118,7 @@ def computationTime_complexity(computationTime_value):
         return 'big system'
 
 def intermediateCalculations_complexity(intermediateCalculations_value):
+
     if intermediateCalculations_value == "Н/Д":
         return "Н/Д"
     if intermediateCalculations_value < 100:
