@@ -12,7 +12,7 @@ poly_file_path = os.path.join(project_root, "poly_exmpl.json")
 excel_file = os.path.join(project_root, "JSON.xlsx")
 
 
-orders = [['G.algorithm2(eqs)', 'Monom.TOPdeglex'] , ['G.algorithm1(eqs)', 'Monom.TOPlex']]
+orders = [['G.algorithm2(eqs, Monom.TOPdeglex)', 'Monom.TOPdeglex'] , ['G.algorithm2(eqs, Monom.TOPlex)', 'Monom.TOPlex']]
 
 
 

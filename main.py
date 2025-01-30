@@ -24,6 +24,8 @@ import re
 
 from memory_profiler import memory_usage
 
+
+
 def init(variables, order = Monom.TOPdeglex):
   #variables = ['x1', 'x2', 'x3', 'x4', 'x5']
   Monom.init(variables)
@@ -282,12 +284,34 @@ if choice == 1:
     # Сортируем по возрастанию значений в столбце "Количество переменных"
     df_sorted = df.sort_values(by='Количество переменных', ascending=True)
 
+    print(df_sorted)
+
     # Перебираем строки отсортированной таблицы
     for index, row in df_sorted.iterrows():
         task_id = row['Task ID']
 
         # Проверяем, существует ли соответствующий JSON файл
-        if os.path.join(json_list_folder, f'{task_id}.json'):
+        if os.path.isfile(os.path.join(json_list_folder, f'{task_id}.json')):
+
+            base_name = task_id # Имя без расширения
+            taskID = base_name
+
+            # Чтение и вывод содержимого JSON файла
+            with open(os.path.join(json_list_folder, f'{task_id}.json'), 'r', encoding='utf-8') as file:
+                json_data = json.load(file)
+                equations = json_data.get("equations", [])
+                vars_list = json_data.get("variables", [])
+                print(vars_list)
+                vars = " ".join(vars_list)
+
+                # print(f"\n--- Содержимое файла {json_file} ---")
+                # print(json.dumps(json_data, indent=4, ensure_ascii=False))
+
+            variableCount = len(vars_list)
+
+            taskID = task_id
+
+            print(f'работа с {task_id}.json')
 
             # задача используемых переменных (статическое поле класса Моном)
             variables = vars_list
@@ -390,27 +414,27 @@ if choice == 1:
                     break
 
             MAXMAX = []
-            for order in orders:
-
-                eqs = []
-                for eq in equations:
-                    eqs.append(eval(eq.replace('^', '**')))
-
-                G = GB()
-
-                G.algorithm2(eqs)
-
-                polies = []
-
-                for poly in G:
-                    poly = str(poly)
-                    polies.append(sp.sympify(poly))
+            # for order in orders:
+            #
+            #     eqs = []
+            #     for eq in equations:
+            #         eqs.append(eval(eq.replace('^', '**')))
+            #
+            #     G = GB()
+            #
+            #     G.algorithm2(eqs)
+            #
+            #     polies = []
+            #
+            #     for poly in G:
+            #         poly = str(poly)
+            #         polies.append(sp.sympify(poly))
 
 
                 # Определяем минимальные и максимальные степени по категориям
-                max_degrees, min_degrees = get_min_max_degrees(polies)
+            max_degrees, min_degrees = get_min_max_degrees(polies)
 
-                MAXMAX.append(max(max_degrees.values()))
+            MAXMAX.append(max(max_degrees.values()))
 
 
             print(MAXMAX)

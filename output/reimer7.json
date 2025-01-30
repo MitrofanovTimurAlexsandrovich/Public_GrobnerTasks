@@ -33,7 +33,7 @@
     "computationalCharacteristics": {
         "computationTime": {
             "value": "Н/Д",
-            "unit": "Н/Д",
+            "unit": "sec",
             "complexity": "Н/Д",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
@@ -61,7 +61,7 @@
     },
     "metadata": {
         "createdAt": "Н/Д",
-        "updatedAt": "2025-01-21T15:57:11.544895Z",
+        "updatedAt": "2025-01-30T09:15:25.329162Z",
         "author": "Н/Д",
         "version": "Н/Д"
     }
