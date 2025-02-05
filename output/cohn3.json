@@ -1,17 +1,19 @@
 {
     "taskId": "cohn3",
-    "name": "Н/Д",
-    "description": "Н/Д",
+    "name": [
+        "PoSSo Suite"
+    ],
+    "description": "cohn3, modular equations for special algebraic number fields",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 4,
             "complexity": "small system",
-            "description": "Н/Д"
+            "description": "cohn3, modular equations for special algebraic number fields"
         },
         "polynomialDegree": {
-            "type": "Н/Д",
+            "type": "higher",
             "maxDegree": "Н/Д",
-            "complexity": "Н/Д",
+            "complexity": "big system",
             "description": "Н/Д"
         },
         "equationSystem": {
@@ -32,10 +34,10 @@
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": "Н/Д",
+            "value": "10+",
             "unit": "sec",
             "complexity": "Н/Д",
-            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+            "description": "Н/Д"
         },
         "intermediateCalculations": {
             "volume": "Н/Д",
@@ -44,7 +46,7 @@
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": "Н/Д",
+            "value": 0.6005659103393555,
             "unit": "Н/Д",
             "description": "Пиковое использование памяти во время вычислений"
         },
@@ -61,8 +63,8 @@
     },
     "metadata": {
         "createdAt": "Н/Д",
-        "updatedAt": "2025-01-30T09:11:35.134762Z",
-        "author": "Н/Д",
+        "updatedAt": "2025-02-05T18:21:48.947702Z",
+        "author": "Editors отсутствует",
         "version": "Н/Д"
     }
 }

@@ -1,68 +1,106 @@
 {
     "taskId": "chandra4",
-    "name": "Н/Д",
-    "description": "Н/Д",
+    "name": [
+        "chandra"
+    ],
+    "description": "The Chandrasekhar H-Equation for n=4",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 4,
             "complexity": "small system",
-            "description": "Н/Д"
+            "description": "The Chandrasekhar H-Equation for n=4"
         },
         "polynomialDegree": {
-            "type": "Н/Д",
-            "maxDegree": "Н/Д",
-            "complexity": "Н/Д",
+            "type": "higher",
+            "maxDegree": 4,
+            "complexity": "big system",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": "Н/Д",
+            "equationCount": 8,
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "Н/Д",
-            "rangeMin": "Н/Д",
-            "rangeMax": "Н/Д",
+            "type": "integer",
+            "rangeMin": 4,
+            "rangeMax": 4,
             "description": "Н/Д"
         },
         "hasSymmetry": {
             "symmetric": false,
             "symmetryType": "Н/Д",
-            "description": "Н/Д"
+            "description": "Идеал не симметричен"
         }
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": "Н/Д",
+            "value": 0.060013532638549805,
             "unit": "sec",
-            "complexity": "Н/Д",
+            "complexity": "small system",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": "Н/Д",
-            "unit": "Н/Д",
-            "complexity": "Н/Д",
+            "volume": 0.0,
+            "unit": "MB",
+            "complexity": "small system",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": "Н/Д",
+            "value": 0.0,
             "unit": "Н/Д",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
             "complexity": "Н/Д",
-            "description": "Н/Д"
+            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 8 полиномов"
         }
     },
     "thematicClassification": {
-        "mainCategory": "Н/Д",
+        "mainCategory": "mathematicalPhysics",
         "subCategories": "Н/Д",
-        "tags": [],
+        "tags": [
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "higherOrder",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear",
+            "nonlinear"
+        ],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "Н/Д",
-        "updatedAt": "2025-01-30T09:11:15.944367Z",
-        "author": "Н/Д",
+        "createdAt": "2025-01-28T20:38:44.097932Z",
+        "updatedAt": "2025-01-31T09:00:06.751654Z",
+        "author": "J. Fleischer,\n  J. Grabmeier, F.W. Hehl and W. Kuechlin.  Pages 102-116\n  World Scientific Publishing, 1995.\n\nS. Chandrasekhar: \"Radiative Transfer\", Dover, NY, 1960.\n\nC.T. Kelley: \"Solution of the Chandrasekhar H-equation by Newton's method\".\n  J. Math. Phys., 21 (1980), pp. 1625-1628.\n\nJorge J. More': \"A collection of nonlinear model problems\"\n  in: \"Computational Solution of Nonlinear Systems of Equations\",\n  Editors: Eugene L. Allgower and Kurt Georg.  Pages 723-762.\n  Lectures in Applied Mathematics, Volume 26, AMS, 1990.",
         "version": "Н/Д"
     }
 }
