@@ -108,7 +108,7 @@ def polynomialDegreeData(max_degree):
     return polynomialDegree_type, polynomialDegree_complexity
 
 def computationTime_complexity(computationTime_value):
-    if type(computationTime_value) == str:
+    if computationTime_value == "Н/Д":
         return "Н/Д"
     if computationTime_value < 1:
         return 'small system'
