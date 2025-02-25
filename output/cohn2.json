@@ -1,129 +1,68 @@
 {
     "taskId": "cohn2",
-    "name": [
-        "PoSSo Suite"
-    ],
-    "description": "cohn2, modular equations for special algebraic number fields",
+    "name": "Н/Д",
+    "description": "Н/Д",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 4,
             "complexity": "small system",
-            "description": "cohn2, modular equations for special algebraic number fields"
+            "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "higher",
-            "maxDegree": 8,
-            "complexity": "big system",
+            "type": "Н/Д",
+            "maxDegree": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": 23,
+            "equationCount": "Н/Д",
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "integer",
-            "rangeMin": 6,
-            "rangeMax": 6,
+            "type": "Н/Д",
+            "rangeMin": "Н/Д",
+            "rangeMax": "Н/Д",
             "description": "Н/Д"
         },
         "hasSymmetry": {
             "symmetric": false,
             "symmetryType": "Н/Д",
-            "description": "Идеал не симметричен"
+            "description": "Н/Д"
         }
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 6.537512540817261,
+            "value": "Н/Д",
             "unit": "sec",
-            "complexity": "medium system",
+            "complexity": "Н/Д",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": 141.423828125,
-            "unit": "MB",
-            "complexity": "medium system",
+            "volume": "Н/Д",
+            "unit": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": 0.0,
+            "value": "Н/Д",
             "unit": "Н/Д",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
             "complexity": "Н/Д",
-            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 23 полиномов"
+            "description": "Н/Д"
         }
     },
     "thematicClassification": {
-        "mainCategory": "mathematicalPhysics",
+        "mainCategory": "Н/Д",
         "subCategories": "Н/Д",
-        "tags": [
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "higherOrder",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear"
-        ],
+        "tags": [],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "2025-02-17T19:54:56.504252Z",
-        "updatedAt": "2025-02-18T07:27:30.628074Z",
-        "author": "Editors отсутствует",
+        "createdAt": "Н/Д",
+        "updatedAt": "2025-02-25T13:07:15.285619Z",
+        "author": "Н/Д",
         "version": "Н/Д"
     }
 }

@@ -34,13 +34,13 @@
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 0.15726876258850098,
+            "value": 0.24217438697814941,
             "unit": "sec",
             "complexity": "small system",
-            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+            "description": "Н/Д"
         },
         "intermediateCalculations": {
-            "volume": 137.3046875,
+            "volume": 166.953125,
             "unit": "MB",
             "complexity": "medium system",
             "description": "Объем промежуточных вычислений при построении базиса"
@@ -59,14 +59,6 @@
         "mainCategory": "mathematicalPhysics",
         "subCategories": "Н/Д",
         "tags": [
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
             "nonlinear",
             "nonlinear",
             "nonlinear",
@@ -99,7 +91,7 @@
     },
     "metadata": {
         "createdAt": "2025-02-17T19:38:07.400527Z",
-        "updatedAt": "2025-02-18T07:27:08.247496Z",
+        "updatedAt": "2025-02-25T13:07:26.631289Z",
         "author": "Editors отсутствует",
         "version": "Н/Д"
     }

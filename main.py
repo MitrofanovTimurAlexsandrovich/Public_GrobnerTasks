@@ -25,6 +25,106 @@ import re
 from memory_profiler import memory_usage
 
 
+def blank_data():
+    global equations
+    equations = []
+    global vars_list
+    vars_list = []
+    global min_degrees
+    min_degrees = "Н/Д"
+    global max_degrees
+    max_degrees = "Н/Д"
+    global vars
+    vars = "Н/Д"
+    global taskID
+    taskID = "Н/Д"
+    global name
+    name = "Н/Д"  # из poly
+    global description
+    description = "Н/Д"  # из poly
+
+    global variableCount
+    variableCount = "Н/Д"
+    global complexity
+    complexity = "Н/Д"
+    global structuralComplexity_description
+    structuralComplexity_description = "Н/Д"
+
+    global polynomialDegree_type
+    polynomialDegree_type = "Н/Д"
+    global polynomialDegree_maxDegree
+    polynomialDegree_maxDegree = "Н/Д"
+    global polynomialDegree_description
+    polynomialDegree_description = "Н/Д"
+
+    global equationSystem_equationCount
+    equationSystem_equationCount = "Н/Д"
+    global equationSystem_description
+    equationSystem_description = "Н/Д"
+
+    global coefficients_type
+    coefficients_type = "Н/Д"
+    global coefficients_rangeMin
+    coefficients_rangeMin = "Н/Д"
+    global coefficients_rangeMax
+    coefficients_rangeMax = "Н/Д"
+    global coefficients_description
+    coefficients_description = "Н/Д"
+
+    "из поли файла"
+    global hasSymmetry_symmetric
+    hasSymmetry_symmetric = False
+    global hasSymmetry_symmetryType
+    hasSymmetry_symmetryType = "Н/Д"
+    global hasSymmetry_description
+    hasSymmetry_description = "Н/Д"
+
+    global computationTime_value
+    computationTime_value = "Н/Д"
+    global computationTime_unit
+    computationTime_unit = "sec"
+    global computationTime_description
+    computationTime_description = "Н/Д"
+
+    global intermediateCalculations_value
+    intermediateCalculations_value = "Н/Д"
+    global intermediateCalculations_unit
+    intermediateCalculations_unit = "Н/Д"
+    global intermediateCalculations_description
+    intermediateCalculations_description = 'Объем промежуточных вычислений при построении базиса'
+
+    global memoryRequirements_value
+    memoryRequirements_value = "Н/Д"
+    global memoryRequirements_unit
+    memoryRequirements_unit = "Н/Д"
+    global memoryRequirements_description
+    memoryRequirements_description = 'Пиковое использование памяти во время вычислений'
+
+    global groebnerBasisReduction_complexity
+    groebnerBasisReduction_complexity = "Н/Д"
+    global groebnerBasisReduction_description
+    groebnerBasisReduction_description = "Н/Д"
+
+    global thematicClassification_mainCategory
+    thematicClassification_mainCategory = "Н/Д"
+    global thematicClassification_subCategory
+    thematicClassification_subCategory = "Н/Д"
+    global thematicClassification_tags
+    thematicClassification_tags = []
+    global thematicClassification_description
+    thematicClassification_description = "Н/Д"
+
+    global metadata_createdAt
+    metadata_createdAt = "Н/Д"
+    global metadata_updatedAt
+    metadata_updatedAt = "Н/Д"
+    global metadata_author
+    metadata_author = "Н/Д"
+    global metadata_version
+    metadata_version = "Н/Д"
+
+    global polynomialDegree_complexity
+    polynomialDegree_complexity = "Н/Д"
 
 def init(variables, order = Monom.TOPdeglex):
   #variables = ['x1', 'x2', 'x3', 'x4', 'x5']
@@ -96,64 +196,9 @@ with open(poly_file_path, 'r', encoding='utf-8') as poly_file:
 for json_file in os.listdir(json_list_folder):
 
     if json_file.endswith('.json'):
-        #print(f"Подсчёт переменных для файла {json_file}!")
+        print(f"Подсчёт переменных для файла {json_file}!")
 
-        equations = []
-        vars_list = []
-        min_degrees = "Н/Д"
-        max_degrees = "Н/Д"
-        vars = "Н/Д"
-        taskID = "Н/Д"
-        name = "Н/Д"  # из poly
-        description = "Н/Д"  # из poly
-
-        variableCount = "Н/Д"
-        complexity = "Н/Д"
-        structuralComplexity_description = "Н/Д"
-
-        polynomialDegree_type = "Н/Д"
-        polynomialDegree_maxDegree = "Н/Д"
-        polynomialDegree_description = "Н/Д"
-
-        equationSystem_equationCount = "Н/Д"
-        equationSystem_description = "Н/Д"
-
-        coefficients_type = "Н/Д"
-        coefficients_rangeMin = "Н/Д"
-        coefficients_rangeMax = "Н/Д"
-        coefficients_description = "Н/Д"
-
-        "из поли файла"
-        hasSymmetry_symmetric = False
-        hasSymmetry_symmetryType = "Н/Д"
-        hasSymmetry_description = "Н/Д"
-
-        computationTime_value = "Н/Д"
-        computationTime_unit = "sec"
-        computationTime_description = "Н/Д"
-
-        intermediateCalculations_value = "Н/Д"
-        intermediateCalculations_unit = "Н/Д"
-        intermediateCalculations_description = 'Объем промежуточных вычислений при построении базиса'
-
-        memoryRequirements_value = "Н/Д"
-        memoryRequirements_unit = "Н/Д"
-        memoryRequirements_description = 'Пиковое использование памяти во время вычислений'
-
-        groebnerBasisReduction_complexity = "Н/Д"
-        groebnerBasisReduction_description = "Н/Д"
-
-        thematicClassification_mainCategory = "Н/Д"
-        thematicClassification_subCategory = "Н/Д"
-        thematicClassification_tags = []
-        thematicClassification_description = "Н/Д"
-
-        metadata_createdAt = "Н/Д"
-        metadata_updatedAt = "Н/Д"
-        metadata_author = "Н/Д"
-        metadata_version = "Н/Д"
-
-        polynomialDegree_complexity = "Н/Д"
+        blank_data()
 
         json_path = os.path.join(json_list_folder, json_file)
         base_name = os.path.splitext(json_file)[0]  # Имя без расширения
@@ -294,6 +339,8 @@ if choice == 1:
 
         # Проверяем, существует ли соответствующий JSON файл
         if os.path.isfile(os.path.join(json_list_folder, f'{task_id}.json')):
+
+            blank_data()
 
             base_name = task_id # Имя без расширения
             taskID = base_name
@@ -585,7 +632,7 @@ if choice == 1:
             with open(os.path.join(json_list_output_folder, f"{taskID}.json"), "w", encoding="utf-8") as file:
                 file.write(json_string)
 
-            #print("JSON файл успешно создан!")
+            print("JSON файл успешно создан!")
 
 
             # Записываем данные в Google Sheets
