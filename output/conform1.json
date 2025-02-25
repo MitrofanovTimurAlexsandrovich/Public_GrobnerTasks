@@ -1,84 +1,68 @@
 {
     "taskId": "conform1",
-    "name": [
-        "miscellaneous"
-    ],
-    "description": "conformal analysis of cyclic molecules, first instance",
+    "name": "Н/Д",
+    "description": "Н/Д",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 3,
             "complexity": "small system",
-            "description": "conformal analysis of cyclic molecules, first instance"
+            "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "higher",
-            "maxDegree": 5,
-            "complexity": "big system",
+            "type": "Н/Д",
+            "maxDegree": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": 10,
+            "equationCount": "Н/Д",
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "integer",
-            "rangeMin": 5,
-            "rangeMax": 5,
+            "type": "Н/Д",
+            "rangeMin": "Н/Д",
+            "rangeMax": "Н/Д",
             "description": "Н/Д"
         },
         "hasSymmetry": {
             "symmetric": false,
             "symmetryType": "Н/Д",
-            "description": "Идеал не симметричен"
+            "description": "Н/Д"
         }
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 0.08101487159729004,
+            "value": "Н/Д",
             "unit": "sec",
-            "complexity": "small system",
+            "complexity": "Н/Д",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": 0.01171875,
-            "unit": "MB",
-            "complexity": "small system",
+            "volume": "Н/Д",
+            "unit": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": 0.0,
+            "value": "Н/Д",
             "unit": "Н/Д",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
             "complexity": "Н/Д",
-            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 10 полиномов"
+            "description": "Н/Д"
         }
     },
     "thematicClassification": {
-        "mainCategory": "mathematicalPhysics",
-        "subCategories": "econometrics",
-        "tags": [
-            "nonlinear",
-            "nonlinear",
-            "higherOrder",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear"
-        ],
+        "mainCategory": "Н/Д",
+        "subCategories": "Н/Д",
+        "tags": [],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "2025-01-28T20:37:28.851181Z",
-        "updatedAt": "2025-01-29T07:27:01.615839Z",
-        "author": "Editors отсутствует",
+        "createdAt": "Н/Д",
+        "updatedAt": "2025-02-17T19:36:00.156448Z",
+        "author": "Н/Д",
         "version": "Н/Д"
     }
 }
