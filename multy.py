@@ -1,6 +1,7 @@
 import multiprocessing
 
 def run_with_timeout(func, args, timeout):
+    print("Работа функции run_with_timeout")
     # Создаем процесс для выполнения функции
     process = multiprocessing.Process(target=func, args=args)  # Исправлено: Process с заглавной буквы
     process.start()
@@ -14,3 +15,6 @@ def run_with_timeout(func, args, timeout):
         process.join()  # Ожидаем завершения процесса
     else:
         print("Функция выполнена успешно")
+        process.terminate()  # Завершаем процесс
+        process.join()  # Ожидаем завершения процесса
+        print("Завершение функции run_with_timeout")

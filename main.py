@@ -1,5 +1,7 @@
 import sympy as sp
 
+from multy import run_with_timeout
+
 import time
 import psutil
 from datetime import datetime
@@ -23,6 +25,24 @@ import re
 
 
 from memory_profiler import memory_usage
+
+
+def memory_f():
+    # print("Работа функции memory_f")
+    # run_with_timeout(G.algorithm2(eqs), eqs, timeout)
+    # print("crit1 =", G.crit1, "crit2 =", G.crit2)
+    # print("time %.6f" % G.time)  # вывод времени вычислений
+    #
+    # print("Завершение функции memory_f")
+    # return
+    print("1")
+    print("2")
+    print("3")
+    print("4")
+    print('----------')
+
+
+
 
 
 def blank_data():
@@ -183,170 +203,29 @@ def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
 
 
 
-
-choice = int(input("1 - Начать ввычисления\n2 - Просто отсортировать по количеству переменных\n"))
-
-
-
-# Загрузка большого JSON файла
-with open(poly_file_path, 'r', encoding='utf-8') as poly_file:
-    poly_data = json.load(poly_file)
-
-# Перебор всех JSON файлов в папке first
-for json_file in os.listdir(json_list_folder):
-
-    if json_file.endswith('.json'):
-        print(f"Подсчёт переменных для файла {json_file}!")
-
-        blank_data()
-
-        json_path = os.path.join(json_list_folder, json_file)
-        base_name = os.path.splitext(json_file)[0]  # Имя без расширения
-        taskID = base_name
-
-        # Чтение и вывод содержимого JSON файла
-        with open(json_path, 'r', encoding='utf-8') as file:
-            json_data = json.load(file)
-            equations = json_data.get("equations", [])
-            vars_list = json_data.get("variables", [])
-            #print(vars_list)
-            vars = " ".join(vars_list)
-
-            # print(f"\n--- Содержимое файла {json_file} ---")
-            # print(json.dumps(json_data, indent=4, ensure_ascii=False))
+if __name__ == "__main__":
+    choice = int(input("1 - Начать ввычисления\n2 - Просто отсортировать по количеству переменных\n"))
 
 
 
-        """РАБОТА С УРАВНЕНИЯМИ И ФАЙЛОМ НОМЕР 1"""
+    # Загрузка большого JSON файла
+    with open(poly_file_path, 'r', encoding='utf-8') as poly_file:
+        poly_data = json.load(poly_file)
 
-        Time_description = ' MSI' # Название и характеристики вашего устройства
-        computationTime_description = 'Среднее время вычисления базиса Грёбнера на'+Time_description
+    # Перебор всех JSON файлов в папке first
+    for json_file in os.listdir(json_list_folder):
 
-        variableCount = len(vars_list)
-
-        data = {
-            "taskId": taskID,
-            "name": name,
-            "description": description,
-            "structuralComplexity": {
-                "systemDimension": {
-                    "variableCount": variableCount,
-                    "complexity": VarCountDiff(variableCount),
-                    "description": description
-                },
-                "polynomialDegree": {
-                    "type": polynomialDegree_type,
-                    "maxDegree": polynomialDegree_maxDegree,
-                    "complexity": polynomialDegree_complexity,
-                    "description": polynomialDegree_description
-                },
-                "equationSystem": {
-                    "equationCount": equationSystem_equationCount,
-                    "description": equationSystem_description
-                },
-                "coefficients": {
-                    "type": coefficients_type,
-                    "rangeMin": coefficients_rangeMin,  # не верно считается
-                    "rangeMax": coefficients_rangeMax,
-                    "description": coefficients_description
-                },
-                "hasSymmetry": {
-                    "symmetric": hasSymmetry_symmetric,
-                    "symmetryType": hasSymmetry_symmetryType,
-                    "description": hasSymmetry_description
-                }
-            },
-            "computationalCharacteristics": {
-                "computationTime": {
-                    "value": computationTime_value,
-                    "unit": computationTime_unit,
-                    "complexity": computationTime_complexity(computationTime_value),
-                    "description": computationTime_description
-                },
-                "intermediateCalculations": {
-                    "volume": intermediateCalculations_value,
-                    "unit": intermediateCalculations_unit,
-                    "complexity": intermediateCalculations_complexity(intermediateCalculations_value),
-                    "description": intermediateCalculations_description
-                },
-                "memoryRequirements": {
-                    "value": memoryRequirements_value,
-                    "unit": memoryRequirements_unit,
-                    "description": memoryRequirements_description
-                },
-                "groebnerBasisReduction": {
-                    "complexity": groebnerBasisReduction_complexity,
-                    "description": groebnerBasisReduction_description
-                }
-            },
-            "thematicClassification": {
-                "mainCategory": thematicClassification_mainCategory,
-                "subCategories": thematicClassification_subCategory,
-                "tags": thematicClassification_tags,
-                "description": thematicClassification_description
-            },
-            "metadata": {
-                "createdAt": metadata_createdAt,
-                "updatedAt": datetime.utcnow().isoformat() + "Z",
-                "author": metadata_author,
-                "version": metadata_version
-            }
-        }
-
-        # Формируем строку данных для записи
-        data_row = [
-            taskID,
-            VarCountDiff(variableCount),
-            variableCount,
-            polynomialDegree_complexity,
-            computationTime_complexity(computationTime_value),
-            intermediateCalculations_complexity(intermediateCalculations_value),
-            computationTime_value,
-            intermediateCalculations_value
-        ]
-
-        # Записываем данные в новый лист Excel
-        append_to_excel_new_sheet(excel_file, data_row)
-
-        # Преобразование в JSON строку
-        json_string = json.dumps(data, indent=4, ensure_ascii=False)
-
-        # Сохранение в файл
-        with open(os.path.join(json_list_output_folder, f"{taskID}.json"), "w", encoding="utf-8") as file:
-            file.write(json_string)
-
-        #print("JSON файл успешно создан!")
-
-        # Записываем данные в Google Sheets
-        append_to_google_sheets(credentials_path, google_sheet_name, excel_file)
-
-
-
-
-if choice == 1:
-
-    # Считываем таблицу
-    df = pd.read_excel(excel_file)
-
-    # Сортируем по возрастанию значений в столбце "Количество переменных"
-    df_sorted = df.sort_values(by='Количество переменных', ascending=True)
-
-    #print(df_sorted)
-
-    # Перебираем строки отсортированной таблицы
-    for index, row in df_sorted.iterrows():
-        task_id = row['Task ID']
-
-        # Проверяем, существует ли соответствующий JSON файл
-        if os.path.isfile(os.path.join(json_list_folder, f'{task_id}.json')):
+        if json_file.endswith('.json'):
+            print(f"Подсчёт переменных для файла {json_file}!")
 
             blank_data()
 
-            base_name = task_id # Имя без расширения
+            json_path = os.path.join(json_list_folder, json_file)
+            base_name = os.path.splitext(json_file)[0]  # Имя без расширения
             taskID = base_name
 
             # Чтение и вывод содержимого JSON файла
-            with open(os.path.join(json_list_folder, f'{task_id}.json'), 'r', encoding='utf-8') as file:
+            with open(json_path, 'r', encoding='utf-8') as file:
                 json_data = json.load(file)
                 equations = json_data.get("equations", [])
                 vars_list = json_data.get("variables", [])
@@ -356,254 +235,78 @@ if choice == 1:
                 # print(f"\n--- Содержимое файла {json_file} ---")
                 # print(json.dumps(json_data, indent=4, ensure_ascii=False))
 
+
+
+            """РАБОТА С УРАВНЕНИЯМИ И ФАЙЛОМ НОМЕР 1"""
+
+            Time_description = ' MSI' # Название и характеристики вашего устройства
+            computationTime_description = 'Среднее время вычисления базиса Грёбнера на'+Time_description
+
             variableCount = len(vars_list)
-
-            taskID = task_id
-
-            print(f'работа с {task_id}.json')
-
-            # задача используемых переменных (статическое поле класса Моном)
-            variables = vars_list
-            init(variables)  # нужно вызывать инит
-
-            eqs = []
-            for eq in equations:
-                eqs.append(eval(eq.replace('^', '**')))
-
-
-
-            G = GB()
-
-            # Замер использования памяти до вычислений
-            process = psutil.Process(os.getpid())
-            memory_before = process.memory_info().rss / (1024 ** 2)  # память в MB
-
-            # Завершение мониторинга пикового использования памяти
-            current, peak = tracemalloc.get_traced_memory()
-
-            G.algorithm2(eqs)
-
-
-
-
-            tracemalloc.stop()
-            memoryRequirements_value = peak / (1024 ** 2)  # память в MB
-
-            # Замер использования памяти после вычислений
-            memory_after = process.memory_info().rss / (1024 ** 2)  # память в MB
-
-            # Вычисление объема памяти, использованного при вычислениях
-            memory_used = (memory_after+memory_before)/2 - peak
-
-            computationTime_value = G.time
-
-            intermediateCalculations_unit = "MB"
-
-            intermediateCalculations_value = memory_used
-
-            # вывод базиса
-            #print('Grobner Basis:')
-            #print(G)
-           # print(", ".join(str(g.lm()) for g in G))  # вывод старших степеней
-            print("crit1 =", G.crit1, "crit2 =", G.crit2)
-            print("time %.6f" % G.time)  # вывод времени вычислений
-
-            polies = []
-
-            for poly in G:
-                poly = str(poly)
-                polies.append(sp.sympify(poly))
-
-            # Проверка на симметрию
-            variables = sp.symbols(vars_list)
-            is_symmetric = is_symmetric_ideal(polies, variables) #Сломалось после перехода на новую систему вычислений
-            
-
-            hasSymmetry_symmetric = is_symmetric
-            if (is_symmetric == False):
-                hasSymmetry_description = 'Идеал не симметричен'
-            else:
-                hasSymmetry_description = '-'
-                
-
-
-
-            # Путь к файлу, где будет сохранена дата
-            date_file = "created_date.json"
-
-            metadata_createdAt = get_or_create_date(taskID, date_file)
-
-
-            # Вычисление максимальной степени полиномов
-            max_degree = max(
-                [
-                    poly.as_poly().total_degree()
-                    for poly in polies
-                    if poly.is_polynomial  # Проверяем, является ли выражение полиномом #Сломалось после перехода на новую систему вычислений
-                ],
-                default=0
-            )
-
-            groebnerBasisReduction_description, groebnerBasisReduction_complexity = groebnerBasisReduction(len(G), max_degree)
-
-            polynomialDegree_maxDegree = max_degree
-
-
-            equationSystem_equationCount = len(G)
-
-            # Определение типа коэффициентов в базисе
-            coefficients_type = 'integer'
-            for poly in polies:
-                poly_type = coefficient_type(poly, polies[0])
-                if poly_type == 'fractional':
-                    coefficients_type = 'fractional'
-                    break
-                elif poly_type == 'mixed':
-                    coefficients_type = 'mixed'
-                    break
-
-            MAXMAX = []
-            # for order in orders:
-            #
-            #     eqs = []
-            #     for eq in equations:
-            #         eqs.append(eval(eq.replace('^', '**')))
-            #
-            #     G = GB()
-            #
-            #     G.algorithm2(eqs)
-            #
-            #     polies = []
-            #
-            #     for poly in G:
-            #         poly = str(poly)
-            #         polies.append(sp.sympify(poly))
-
-
-                # Определяем минимальные и максимальные степени по категориям
-            max_degrees, min_degrees = get_min_max_degrees(polies)
-
-            MAXMAX.append(max(max_degrees.values()))
-
-
-            #print(MAXMAX)
-            #print(get_min_max_degrees(polies))
-            coefficients_rangeMax = max(MAXMAX)  # Максимальное значение из MAXMAX
-            coefficients_rangeMin = min(MAXMAX)  # Минимальное значение из MAXMAX
-
-            groebnerBasisReduction_complexity = complexity
-
-            thematicClassification_mainCategory = "mathematicalPhysics"
-
-
-            # Оценка основной категории на основе степени
-            if max_degree > 3:
-                thematicClassification_mainCategory = "mathematicalPhysics"  # Применяется в физике и теории поля
-            elif max_degree == 2:
-                thematicClassification_mainCategory = "economicModels"  # Используется в экономике для моделирования
-                thematicClassification_subCategory = "econometrics" # Добавляем подкатегорию
-            elif max_degree == 1:
-                thematicClassification_mainCategory = "controlTheory"  # Может быть частью теории управления
-                thematicClassification_subCategory = "linearControl"  # Линейные системы
-            else:
-                thematicClassification_mainCategory = "cryptography"  # Можно использовать в криптографии для малых систем
-
-
-            # Пример классификации на основе типов полиномов (например, наличие квадратов и кубов)
-            for poly in polies:
-                if any(isinstance(term, sp.Mul) and len(term.args) > 1 for term in poly.as_ordered_terms()):
-                    thematicClassification_tags.append("nonlinear")
-                if any(isinstance(term, sp.Pow) and term.exp > 1 for term in poly.as_ordered_terms()):
-                    thematicClassification_tags.append("higherOrder")
-
-
-
-
-
-            # Поиск данных в большом JSON файле
-            if base_name in poly_data:
-                print(f"\n--- Данные из poly_exmpl.json для {base_name} ---")
-
-                # Извлечение значения ключа 'KEY'
-                name = poly_data[base_name].get("key", "Ключ отсутствует")
-                print(f"Значение ключа 'key': {name}")
-
-                # Извлечение значения ключа 'description'
-                description = poly_data[base_name].get("TITLE", "TITLE отсутствует")
-                print(f"Значение ключа 'TITLE': {description}")
-
-                # Извлечение значения ключа 'Editors'
-                metadata_author = poly_data[base_name].get("Editors", "Editors отсутствует")
-                print(f"Значение ключа 'Editors': {metadata_author}")
-
-            else:
-                print(f"\nЭлемент {base_name} отсутствует в poly_exmpl.json.")
-
-            polynomialDegree_type, polynomialDegree_complexity = polynomialDegreeData(polynomialDegree_maxDegree)
 
             data = {
                 "taskId": taskID,
                 "name": name,
                 "description": description,
                 "structuralComplexity": {
-                  "systemDimension": {
-                    "variableCount": variableCount,
-                    "complexity": VarCountDiff(variableCount),
-                    "description": description
-                  },
-                  "polynomialDegree": {
-                    "type": polynomialDegree_type,
-                    "maxDegree": polynomialDegree_maxDegree,
-                    "complexity": polynomialDegree_complexity,
-                    "description": polynomialDegree_description
-                  },
-                  "equationSystem": {
-                    "equationCount": equationSystem_equationCount,
-                    "description": equationSystem_description
-                  },
-                  "coefficients": {
-                    "type": coefficients_type,
-                    "rangeMin": coefficients_rangeMin, # не верно считается
-                    "rangeMax": coefficients_rangeMax,
-                    "description": coefficients_description
-                  },
-                  "hasSymmetry": {
-                    "symmetric": hasSymmetry_symmetric,
-                    "symmetryType": hasSymmetry_symmetryType,
-                    "description": hasSymmetry_description
-                  }
+                    "systemDimension": {
+                        "variableCount": variableCount,
+                        "complexity": VarCountDiff(variableCount),
+                        "description": description
+                    },
+                    "polynomialDegree": {
+                        "type": polynomialDegree_type,
+                        "maxDegree": polynomialDegree_maxDegree,
+                        "complexity": polynomialDegree_complexity,
+                        "description": polynomialDegree_description
+                    },
+                    "equationSystem": {
+                        "equationCount": equationSystem_equationCount,
+                        "description": equationSystem_description
+                    },
+                    "coefficients": {
+                        "type": coefficients_type,
+                        "rangeMin": coefficients_rangeMin,  # не верно считается
+                        "rangeMax": coefficients_rangeMax,
+                        "description": coefficients_description
+                    },
+                    "hasSymmetry": {
+                        "symmetric": hasSymmetry_symmetric,
+                        "symmetryType": hasSymmetry_symmetryType,
+                        "description": hasSymmetry_description
+                    }
                 },
                 "computationalCharacteristics": {
-                  "computationTime": {
-                    "value": computationTime_value,
-                    "unit": computationTime_unit,
-                    "complexity": computationTime_complexity(computationTime_value),
-                    "description": computationTime_description
-                  },
-                  "intermediateCalculations": {
-                    "volume": intermediateCalculations_value,
-                    "unit": intermediateCalculations_unit,
-                    "complexity": intermediateCalculations_complexity(intermediateCalculations_value),
-                    "description": intermediateCalculations_description
-                  },
-                  "memoryRequirements": {
-                    "value": memoryRequirements_value,
-                    "unit": memoryRequirements_unit,
-                    "description": memoryRequirements_description
-                  },
-                  "groebnerBasisReduction": {
-                    "complexity": groebnerBasisReduction_complexity,
-                    "description": groebnerBasisReduction_description
-                  }
+                    "computationTime": {
+                        "value": computationTime_value,
+                        "unit": computationTime_unit,
+                        "complexity": computationTime_complexity(computationTime_value),
+                        "description": computationTime_description
+                    },
+                    "intermediateCalculations": {
+                        "volume": intermediateCalculations_value,
+                        "unit": intermediateCalculations_unit,
+                        "complexity": intermediateCalculations_complexity(intermediateCalculations_value),
+                        "description": intermediateCalculations_description
+                    },
+                    "memoryRequirements": {
+                        "value": memoryRequirements_value,
+                        "unit": memoryRequirements_unit,
+                        "description": memoryRequirements_description
+                    },
+                    "groebnerBasisReduction": {
+                        "complexity": groebnerBasisReduction_complexity,
+                        "description": groebnerBasisReduction_description
+                    }
                 },
                 "thematicClassification": {
-                  "mainCategory": thematicClassification_mainCategory,
-                  "subCategories": thematicClassification_subCategory,
-                  "tags": thematicClassification_tags,
-                  "description": thematicClassification_description
+                    "mainCategory": thematicClassification_mainCategory,
+                    "subCategories": thematicClassification_subCategory,
+                    "tags": thematicClassification_tags,
+                    "description": thematicClassification_description
                 },
                 "metadata": {
-                    "createdAt":  metadata_createdAt,
+                    "createdAt": metadata_createdAt,
                     "updatedAt": datetime.utcnow().isoformat() + "Z",
                     "author": metadata_author,
                     "version": metadata_version
@@ -616,8 +319,8 @@ if choice == 1:
                 VarCountDiff(variableCount),
                 variableCount,
                 polynomialDegree_complexity,
-                intermediateCalculations_complexity(intermediateCalculations_value),
                 computationTime_complexity(computationTime_value),
+                intermediateCalculations_complexity(intermediateCalculations_value),
                 computationTime_value,
                 intermediateCalculations_value
             ]
@@ -632,10 +335,317 @@ if choice == 1:
             with open(os.path.join(json_list_output_folder, f"{taskID}.json"), "w", encoding="utf-8") as file:
                 file.write(json_string)
 
-            print("JSON файл успешно создан!")
-
+            #print("JSON файл успешно создан!")
 
             # Записываем данные в Google Sheets
             append_to_google_sheets(credentials_path, google_sheet_name, excel_file)
+
+
+
+
+    if choice == 1:
+
+        # Считываем таблицу
+        df = pd.read_excel(excel_file)
+
+        # Сортируем по возрастанию значений в столбце "Количество переменных"
+        df_sorted = df.sort_values(by='Количество переменных', ascending=True)
+
+        #print(df_sorted)
+
+        # Перебираем строки отсортированной таблицы
+        for index, row in df_sorted.iterrows():
+            task_id = row['Task ID']
+
+            # Проверяем, существует ли соответствующий JSON файл
+            if os.path.isfile(os.path.join(json_list_folder, f'{task_id}.json')):
+
+                blank_data()
+
+                base_name = task_id # Имя без расширения
+                taskID = base_name
+
+                # Чтение и вывод содержимого JSON файла
+                with open(os.path.join(json_list_folder, f'{task_id}.json'), 'r', encoding='utf-8') as file:
+                    json_data = json.load(file)
+                    equations = json_data.get("equations", [])
+                    vars_list = json_data.get("variables", [])
+                    #print(vars_list)
+                    vars = " ".join(vars_list)
+
+                    # print(f"\n--- Содержимое файла {json_file} ---")
+                    # print(json.dumps(json_data, indent=4, ensure_ascii=False))
+
+                variableCount = len(vars_list)
+
+                taskID = task_id
+
+                print(f'работа с {task_id}.json')
+
+                # задача используемых переменных (статическое поле класса Моном)
+                variables = vars_list
+                init(variables)  # нужно вызывать инит
+
+                eqs = []
+                for eq in equations:
+                    eqs.append(eval(eq.replace('^', '**')))
+
+                G = GB()
+
+
+
+                # memory_used = memory_usage(memory_f)
+                # Вариант 1: измерить память однократно
+                mem = memory_usage(memory_f)
+
+                print(f"Memory usage: {mem} ")
+
+                print("DONE")
+
+
+
+
+                computationTime_value = G.time
+
+                intermediateCalculations_unit = "MB"
+
+                intermediateCalculations_value = memory_used
+
+                # вывод базиса
+                #print('Grobner Basis:')
+                #print(G)
+               # print(", ".join(str(g.lm()) for g in G))  # вывод старших степеней
+                print("crit1 =", G.crit1, "crit2 =", G.crit2)
+                print("time %.6f" % G.time)  # вывод времени вычислений
+
+                polies = []
+
+                for poly in G:
+                    poly = str(poly)
+                    polies.append(sp.sympify(poly))
+
+                # Проверка на симметрию
+                variables = sp.symbols(vars_list)
+                is_symmetric = is_symmetric_ideal(polies, variables) #Сломалось после перехода на новую систему вычислений
+
+
+                hasSymmetry_symmetric = is_symmetric
+                if (is_symmetric == False):
+                    hasSymmetry_description = 'Идеал не симметричен'
+                else:
+                    hasSymmetry_description = '-'
+
+
+
+
+                # Путь к файлу, где будет сохранена дата
+                date_file = "created_date.json"
+
+                metadata_createdAt = get_or_create_date(taskID, date_file)
+
+
+                # Вычисление максимальной степени полиномов
+                max_degree = max(
+                    [
+                        poly.as_poly().total_degree()
+                        for poly in polies
+                        if poly.is_polynomial  # Проверяем, является ли выражение полиномом #Сломалось после перехода на новую систему вычислений
+                    ],
+                    default=0
+                )
+
+                groebnerBasisReduction_description, groebnerBasisReduction_complexity = groebnerBasisReduction(len(G), max_degree)
+
+                polynomialDegree_maxDegree = max_degree
+
+
+                equationSystem_equationCount = len(G)
+
+                # Определение типа коэффициентов в базисе
+                coefficients_type = 'integer'
+                for poly in polies:
+                    poly_type = coefficient_type(poly, polies[0])
+                    if poly_type == 'fractional':
+                        coefficients_type = 'fractional'
+                        break
+                    elif poly_type == 'mixed':
+                        coefficients_type = 'mixed'
+                        break
+
+                MAXMAX = []
+                # for order in orders:
+                #
+                #     eqs = []
+                #     for eq in equations:
+                #         eqs.append(eval(eq.replace('^', '**')))
+                #
+                #     G = GB()
+                #
+                #     G.algorithm2(eqs)
+                #
+                #     polies = []
+                #
+                #     for poly in G:
+                #         poly = str(poly)
+                #         polies.append(sp.sympify(poly))
+
+
+                    # Определяем минимальные и максимальные степени по категориям
+                max_degrees, min_degrees = get_min_max_degrees(polies)
+
+                MAXMAX.append(max(max_degrees.values()))
+
+
+                #print(MAXMAX)
+                #print(get_min_max_degrees(polies))
+                coefficients_rangeMax = max(MAXMAX)  # Максимальное значение из MAXMAX
+                coefficients_rangeMin = min(MAXMAX)  # Минимальное значение из MAXMAX
+
+                groebnerBasisReduction_complexity = complexity
+
+                thematicClassification_mainCategory = "mathematicalPhysics"
+
+
+                # Оценка основной категории на основе степени
+                if max_degree > 3:
+                    thematicClassification_mainCategory = "mathematicalPhysics"  # Применяется в физике и теории поля
+                elif max_degree == 2:
+                    thematicClassification_mainCategory = "economicModels"  # Используется в экономике для моделирования
+                    thematicClassification_subCategory = "econometrics" # Добавляем подкатегорию
+                elif max_degree == 1:
+                    thematicClassification_mainCategory = "controlTheory"  # Может быть частью теории управления
+                    thematicClassification_subCategory = "linearControl"  # Линейные системы
+                else:
+                    thematicClassification_mainCategory = "cryptography"  # Можно использовать в криптографии для малых систем
+
+
+                # Пример классификации на основе типов полиномов (например, наличие квадратов и кубов)
+                for poly in polies:
+                    if any(isinstance(term, sp.Mul) and len(term.args) > 1 for term in poly.as_ordered_terms()):
+                        thematicClassification_tags.append("nonlinear")
+                    if any(isinstance(term, sp.Pow) and term.exp > 1 for term in poly.as_ordered_terms()):
+                        thematicClassification_tags.append("higherOrder")
+
+
+
+
+
+                # Поиск данных в большом JSON файле
+                if base_name in poly_data:
+                    print(f"\n--- Данные из poly_exmpl.json для {base_name} ---")
+
+                    # Извлечение значения ключа 'KEY'
+                    name = poly_data[base_name].get("key", "Ключ отсутствует")
+                    print(f"Значение ключа 'key': {name}")
+
+                    # Извлечение значения ключа 'description'
+                    description = poly_data[base_name].get("TITLE", "TITLE отсутствует")
+                    print(f"Значение ключа 'TITLE': {description}")
+
+                    # Извлечение значения ключа 'Editors'
+                    metadata_author = poly_data[base_name].get("Editors", "Editors отсутствует")
+                    print(f"Значение ключа 'Editors': {metadata_author}")
+
+                else:
+                    print(f"\nЭлемент {base_name} отсутствует в poly_exmpl.json.")
+
+                polynomialDegree_type, polynomialDegree_complexity = polynomialDegreeData(polynomialDegree_maxDegree)
+
+                data = {
+                    "taskId": taskID,
+                    "name": name,
+                    "description": description,
+                    "structuralComplexity": {
+                      "systemDimension": {
+                        "variableCount": variableCount,
+                        "complexity": VarCountDiff(variableCount),
+                        "description": description
+                      },
+                      "polynomialDegree": {
+                        "type": polynomialDegree_type,
+                        "maxDegree": polynomialDegree_maxDegree,
+                        "complexity": polynomialDegree_complexity,
+                        "description": polynomialDegree_description
+                      },
+                      "equationSystem": {
+                        "equationCount": equationSystem_equationCount,
+                        "description": equationSystem_description
+                      },
+                      "coefficients": {
+                        "type": coefficients_type,
+                        "rangeMin": coefficients_rangeMin, # не верно считается
+                        "rangeMax": coefficients_rangeMax,
+                        "description": coefficients_description
+                      },
+                      "hasSymmetry": {
+                        "symmetric": hasSymmetry_symmetric,
+                        "symmetryType": hasSymmetry_symmetryType,
+                        "description": hasSymmetry_description
+                      }
+                    },
+                    "computationalCharacteristics": {
+                      "computationTime": {
+                        "value": computationTime_value,
+                        "unit": computationTime_unit,
+                        "complexity": computationTime_complexity(computationTime_value),
+                        "description": computationTime_description
+                      },
+                      "intermediateCalculations": {
+                        "volume": intermediateCalculations_value,
+                        "unit": intermediateCalculations_unit,
+                        "complexity": intermediateCalculations_complexity(intermediateCalculations_value),
+                        "description": intermediateCalculations_description
+                      },
+                      "memoryRequirements": {
+                        "value": memoryRequirements_value,
+                        "unit": memoryRequirements_unit,
+                        "description": memoryRequirements_description
+                      },
+                      "groebnerBasisReduction": {
+                        "complexity": groebnerBasisReduction_complexity,
+                        "description": groebnerBasisReduction_description
+                      }
+                    },
+                    "thematicClassification": {
+                      "mainCategory": thematicClassification_mainCategory,
+                      "subCategories": thematicClassification_subCategory,
+                      "tags": thematicClassification_tags,
+                      "description": thematicClassification_description
+                    },
+                    "metadata": {
+                        "createdAt":  metadata_createdAt,
+                        "updatedAt": datetime.utcnow().isoformat() + "Z",
+                        "author": metadata_author,
+                        "version": metadata_version
+                    }
+                }
+
+                # Формируем строку данных для записи
+                data_row = [
+                    taskID,
+                    VarCountDiff(variableCount),
+                    variableCount,
+                    polynomialDegree_complexity,
+                    intermediateCalculations_complexity(intermediateCalculations_value),
+                    computationTime_complexity(computationTime_value),
+                    computationTime_value,
+                    intermediateCalculations_value
+                ]
+
+                # Записываем данные в новый лист Excel
+                append_to_excel_new_sheet(excel_file, data_row)
+
+                # Преобразование в JSON строку
+                json_string = json.dumps(data, indent=4, ensure_ascii=False)
+
+                # Сохранение в файл
+                with open(os.path.join(json_list_output_folder, f"{taskID}.json"), "w", encoding="utf-8") as file:
+                    file.write(json_string)
+
+                print("JSON файл успешно создан!")
+
+
+                # Записываем данные в Google Sheets
+                append_to_google_sheets(credentials_path, google_sheet_name, excel_file)
 
 

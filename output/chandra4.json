@@ -1,79 +1,68 @@
 {
     "taskId": "chandra4",
-    "name": [
-        "chandra"
-    ],
-    "description": "The Chandrasekhar H-Equation for n=4",
+    "name": "Н/Д",
+    "description": "Н/Д",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 4,
             "complexity": "small system",
-            "description": "The Chandrasekhar H-Equation for n=4"
+            "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "higher",
-            "maxDegree": 4,
-            "complexity": "big system",
+            "type": "Н/Д",
+            "maxDegree": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": 8,
+            "equationCount": "Н/Д",
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "integer",
-            "rangeMin": 4,
-            "rangeMax": 4,
+            "type": "Н/Д",
+            "rangeMin": "Н/Д",
+            "rangeMax": "Н/Д",
             "description": "Н/Д"
         },
         "hasSymmetry": {
             "symmetric": false,
             "symmetryType": "Н/Д",
-            "description": "Идеал не симметричен"
+            "description": "Н/Д"
         }
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 0.05401015281677246,
+            "value": "Н/Д",
             "unit": "sec",
-            "complexity": "small system",
-            "description": "Н/Д"
+            "complexity": "Н/Д",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": 167.150390625,
-            "unit": "MB",
-            "complexity": "medium system",
+            "volume": "Н/Д",
+            "unit": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": 0.0,
+            "value": "Н/Д",
             "unit": "Н/Д",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
             "complexity": "Н/Д",
-            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 8 полиномов"
+            "description": "Н/Д"
         }
     },
     "thematicClassification": {
-        "mainCategory": "mathematicalPhysics",
+        "mainCategory": "Н/Д",
         "subCategories": "Н/Д",
-        "tags": [
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear",
-            "nonlinear"
-        ],
+        "tags": [],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "2025-02-17T19:38:05.745418Z",
-        "updatedAt": "2025-02-25T13:07:27.118221Z",
-        "author": "J. Fleischer,\n  J. Grabmeier, F.W. Hehl and W. Kuechlin.  Pages 102-116\n  World Scientific Publishing, 1995.\n\nS. Chandrasekhar: \"Radiative Transfer\", Dover, NY, 1960.\n\nC.T. Kelley: \"Solution of the Chandrasekhar H-equation by Newton's method\".\n  J. Math. Phys., 21 (1980), pp. 1625-1628.\n\nJorge J. More': \"A collection of nonlinear model problems\"\n  in: \"Computational Solution of Nonlinear Systems of Equations\",\n  Editors: Eugene L. Allgower and Kurt Georg.  Pages 723-762.\n  Lectures in Applied Mathematics, Volume 26, AMS, 1990.",
+        "createdAt": "Н/Д",
+        "updatedAt": "2025-04-12T19:44:49.437401Z",
+        "author": "Н/Д",
         "version": "Н/Д"
     }
 }
