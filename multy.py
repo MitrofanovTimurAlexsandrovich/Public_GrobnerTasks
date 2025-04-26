@@ -1,20 +1,41 @@
 import multiprocessing
+from ginv.monom import *
+from ginv.poly import *
+from ginv.gb import *
 
-def run_with_timeout(func, args, timeout):
-    print("Работа функции run_with_timeout")
-    # Создаем процесс для выполнения функции
-    process = multiprocessing.Process(target=func, args=args)  # Исправлено: Process с заглавной буквы
-    process.start()
+def init(variables, order = Monom.TOPdeglex):
+  #variables = ['x1', 'x2', 'x3', 'x4', 'x5']
+  Monom.init(variables)
+  Monom.variables = variables.copy()
+  Monom.zero = Monom(0 for _ in Monom.variables)
+  Monom.cmp = order
+  for i in range(len(Monom.variables)):
+    p = Poly()
+    p.append([Monom(0 if l != i else 1 for l in range(len(Monom.variables))), 1])
+    globals()[Monom.variables[i]] = p
 
-    # Ожидаем выполнения процесса в течение timeout секунд
-    process.join(timeout)
+def run_with_timeout(func, eqs, variables, timeout, G):
+    print("Начало работы run_with_timeout")
 
-    if process.is_alive():
-        print("Превышено время выполнения! Завершаем процесс.")
-        process.terminate()  # Завершаем процесс
-        process.join()  # Ожидаем завершения процесса
-    else:
-        print("Функция выполнена успешно")
-        process.terminate()  # Завершаем процесс
-        process.join()  # Ожидаем завершения процесса
-        print("Завершение функции run_with_timeout")
+    init(variables)
+    pool = multiprocessing.Pool(1)
+    result = pool.apply_async(func, args=(eqs, variables, timeout))
+
+    try:
+        result_data = result.get(timeout=timeout)
+    except multiprocessing.TimeoutError:
+        pool.terminate()
+        raise TimeoutError("Превышено время выполнения")
+
+    pool.close()
+    pool.join()
+
+    # Восстанавливаем объект G из данных (если нужно)
+    G.crit1 = result_data["crit1"]
+    G.crit2 = result_data["crit2"]
+    G.time = result_data["time"]
+
+    print(G)
+    print(result_data["polynomials"])
+    print("Завершение работы run_with_timeout")
+    return G, result_data["polynomials"]

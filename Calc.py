@@ -2,6 +2,29 @@ import itertools
 import os
 import json
 from datetime import datetime
+from sympy import Poly, sympify
+from collections import defaultdict
+from sympy.core.numbers import Number
+
+# Функция для нахождения максимальной степени
+def get_max_degree(polies):
+    degrees = []
+
+    for poly in polies:
+        # Преобразуем выражение в полином (если возможно)
+        try:
+            poly_obj = Poly(poly)
+            degrees.append(poly_obj.total_degree())
+        except:
+            # Если преобразование в полином не удалось, проверяем, является ли выражение константой
+            if poly.is_constant():
+                degrees.append(0)
+            # Если это не константа и не полином - пропускаем
+
+    if not degrees:  # Если не найдено ни одного подходящего полинома
+        return 0, 0
+
+    return max(degrees)
 
 # Функция для нахождения минимальной и максимальной степени у переменных
 def get_min_max_degrees(polynomials):

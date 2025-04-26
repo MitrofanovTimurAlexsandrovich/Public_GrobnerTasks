@@ -13,7 +13,7 @@ from openpyxl import load_workbook
 
 from Config import *
 from Google import append_to_google_sheets
-from Calc import groebnerBasisReduction, is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity
+from Calc import groebnerBasisReduction, is_symmetric_ideal, get_min_max_degrees, coefficient_type, get_or_create_date, VarCountDiff, polynomialDegreeData, computationTime_complexity, intermediateCalculations_complexity, get_max_degree
 
 
 from ginv.monom import *
@@ -26,26 +26,61 @@ import re
 
 from memory_profiler import memory_usage
 
+import dill
+from multiprocessing import Process, set_start_method
 
-def memory_f():
-    # print("Работа функции memory_f")
-    # run_with_timeout(G.algorithm2(eqs), eqs, timeout)
-    # print("crit1 =", G.crit1, "crit2 =", G.crit2)
-    # print("time %.6f" % G.time)  # вывод времени вычислений
-    #
-    # print("Завершение функции memory_f")
-    # return
-    print("1")
-    print("2")
-    print("3")
-    print("4")
-    print('----------')
+
+def run_algorithm2_in_process(equations, variables, t):
+    print("Начало работы run_algorithm2_in_process")
+
+    from ginv.monom import Monom
+    from ginv.poly import Poly
+    from ginv.gb import GB
+
+    init(variables)  # Инициализация переменных в дочернем процессе
+
+    eqs = [eval(eq.replace('^', '**')) for eq in equations]
+    G = GB()
+    G.algorithm2(eqs)
+
+    print("crit1", G.crit1, "crit2", G.crit2, "time", G.time)
+    print(G)
+
+    # Возвращаем данные, которые можно сериализовать
+    print("Завершение работы run_algorithm2_in_process")
+    return {
+        "polynomials": [str(p) for p in G],  # или другой сериализуемый формат
+        "crit1": G.crit1,
+        "crit2": G.crit2,
+        "time": G.time
+    }
+
+def memory_f(equations, timeout, variables, G):
+    """Функция для измерения памяти."""
+    # Теперь run_algorithm2_in_process доступна для сериализации
+
+    print("Начало работы memory_f")
+    result = run_with_timeout(
+        func=run_algorithm2_in_process,
+        eqs=equations,
+        variables=variables,
+        timeout=timeout,
+        G=G
+    )
+
+    global result_of_memory_f
+    result_of_memory_f = result[1]
+
+    print("Завершение работы memory_f")
+    return
 
 
 
 
 
 def blank_data():
+    global result_of_memory_f
+    result_of_memory_f = "Н/Д"
     global equations
     equations = []
     global vars_list
@@ -205,6 +240,9 @@ def append_to_excel_new_sheet(file_path, data, sheet_name="From JSON"):
 
 if __name__ == "__main__":
     choice = int(input("1 - Начать ввычисления\n2 - Просто отсортировать по количеству переменных\n"))
+
+    if choice == 1:
+        timeout = int(input("Сколько секунд предельное время расчёта Грёбнера?"))
 
 
 
@@ -384,21 +422,22 @@ if __name__ == "__main__":
 
                 # задача используемых переменных (статическое поле класса Моном)
                 variables = vars_list
-                init(variables)  # нужно вызывать инит
+                # init(variables)  # нужно вызывать инит
 
-                eqs = []
-                for eq in equations:
-                    eqs.append(eval(eq.replace('^', '**')))
+                eqs=0
+
+                print(variables)
+
+                init(variables)
 
                 G = GB()
-
-
-
                 # memory_used = memory_usage(memory_f)
                 # Вариант 1: измерить память однократно
-                mem = memory_usage(memory_f)
+                memory_used = memory_usage(proc=(memory_f, (equations,), {'timeout': timeout, 'G':G, 'variables':variables}), max_iterations=1, max_usage=True)
 
-                print(f"Memory usage: {mem} ")
+                print(f"Memory usage: {memory_used} ")
+
+                print(result_of_memory_f)
 
                 print("DONE")
 
@@ -420,7 +459,7 @@ if __name__ == "__main__":
 
                 polies = []
 
-                for poly in G:
+                for poly in result_of_memory_f:
                     poly = str(poly)
                     polies.append(sp.sympify(poly))
 
@@ -444,15 +483,10 @@ if __name__ == "__main__":
                 metadata_createdAt = get_or_create_date(taskID, date_file)
 
 
-                # Вычисление максимальной степени полиномов
-                max_degree = max(
-                    [
-                        poly.as_poly().total_degree()
-                        for poly in polies
-                        if poly.is_polynomial  # Проверяем, является ли выражение полиномом #Сломалось после перехода на новую систему вычислений
-                    ],
-                    default=0
-                )
+
+                print(type(polies[0]))
+
+                max_degree = get_max_degree(polies)
 
                 groebnerBasisReduction_description, groebnerBasisReduction_complexity = groebnerBasisReduction(len(G), max_degree)
 
@@ -490,7 +524,7 @@ if __name__ == "__main__":
                 #         polies.append(sp.sympify(poly))
 
 
-                    # Определяем минимальные и максимальные степени по категориям
+                # Определяем минимальные и максимальные степени по категориям
                 max_degrees, min_degrees = get_min_max_degrees(polies)
 
                 MAXMAX.append(max(max_degrees.values()))
