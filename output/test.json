@@ -1,0 +1,70 @@
+{
+    "taskId": "test",
+    "name": "Н/Д",
+    "description": "Н/Д",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 3,
+            "complexity": "small system",
+            "description": "Н/Д"
+        },
+        "polynomialDegree": {
+            "type": "higher",
+            "maxDegree": 10,
+            "complexity": "big system",
+            "description": "Н/Д"
+        },
+        "equationSystem": {
+            "equationCount": 5,
+            "description": "Н/Д"
+        },
+        "coefficients": {
+            "type": "integer",
+            "rangeMin": 2,
+            "rangeMax": 10,
+            "description": "Н/Д"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "Н/Д",
+            "description": "Н/Д"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": 0.012542724609375,
+            "unit": "sec",
+            "complexity": "small system",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": 121.05859375,
+            "unit": "MB",
+            "complexity": "medium system",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": 121.05859375,
+            "unit": "MB",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "medium",
+            "description": "Редукция требует умеренных вычислительных ресурсов, базис содержит 5 полиномов"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "mathematicalPhysics",
+        "subCategories": "Н/Д",
+        "tags": [
+            "nonlinear"
+        ],
+        "description": "Н/Д"
+    },
+    "metadata": {
+        "createdAt": "2026-03-14T17:15:11.227891Z",
+        "updatedAt": "2026-03-14T17:15:11.233428Z",
+        "author": "Н/Д",
+        "version": "Н/Д"
+    }
+}

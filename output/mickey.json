@@ -1,48 +1,46 @@
 {
     "taskId": "mickey",
-    "name": [
-        "miscellaneous"
-    ],
-    "description": "Mickey-mouse example to illustrate homotopy continuation.",
+    "name": "Н/Д",
+    "description": "Н/Д",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 2,
             "complexity": "small system",
-            "description": "Mickey-mouse example to illustrate homotopy continuation."
+            "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "quadratic",
-            "maxDegree": 2,
-            "complexity": "small system",
+            "type": "Н/Д",
+            "maxDegree": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": 0,
+            "equationCount": "Н/Д",
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "integer",
-            "rangeMin": 2,
-            "rangeMax": 2,
+            "type": "Н/Д",
+            "rangeMin": "Н/Д",
+            "rangeMax": "Н/Д",
             "description": "Н/Д"
         },
         "hasSymmetry": {
             "symmetric": false,
             "symmetryType": "Н/Д",
-            "description": "Идеал не симметричен"
+            "description": "Н/Д"
         }
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 0.0010020732879638672,
+            "value": "Н/Д",
             "unit": "sec",
-            "complexity": "small system",
-            "description": "Н/Д"
+            "complexity": "Н/Д",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": 159.33203125,
-            "unit": "MB",
-            "complexity": "medium system",
+            "volume": "Н/Д",
+            "unit": "Н/Д",
+            "complexity": "Н/Д",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
@@ -52,23 +50,19 @@
         },
         "groebnerBasisReduction": {
             "complexity": "Н/Д",
-            "description": "Редукция требует малых вычислительных ресурсов, базис содержит 0 полиномов"
+            "description": "Н/Д"
         }
     },
     "thematicClassification": {
-        "mainCategory": "economicModels",
-        "subCategories": "econometrics",
-        "tags": [
-            "nonlinear",
-            "nonlinear",
-            "higherOrder"
-        ],
+        "mainCategory": "Н/Д",
+        "subCategories": "Н/Д",
+        "tags": [],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "2025-02-25T12:50:52.845395Z",
-        "updatedAt": "2025-04-26T13:37:01.452413Z",
-        "author": "Editors отсутствует",
+        "createdAt": "Н/Д",
+        "updatedAt": "2026-02-18T11:41:46.744772Z",
+        "author": "Н/Д",
         "version": "Н/Д"
     }
 }

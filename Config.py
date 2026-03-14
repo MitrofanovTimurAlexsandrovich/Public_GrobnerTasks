@@ -1,20 +1,49 @@
+"""
+Конфигурация проекта: пути, параметры, порядки мономов.
+"""
 import os
-from ginv.monom import *
+from ginv.monom import Monom
 
-# Путь к корневой папке проекта (где находится скрипт main.py)
-project_root = os.path.dirname(os.path.abspath(__file__))
+# Корень проекта — папка, где лежит этот файл
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
+# Папки ввода/вывода
+INPUT_DIR        = os.path.join(PROJECT_ROOT, "input")
+OUTPUT_DIR       = os.path.join(PROJECT_ROOT, "output")
+SITE_DIR         = os.path.join(PROJECT_ROOT, "site")
 
-json_list_folder = os.path.join(project_root, 'input')
-json_list_output_folder = os.path.join(project_root, 'output')
-files_list_folder = os.path.join(project_root, "/site")
-poly_file_path = os.path.join(project_root, "poly_exmpl.json")
-excel_file = os.path.join(project_root, "JSON.xlsx")
+# Файлы данных
+POLY_EXAMPLES_FILE = os.path.join(PROJECT_ROOT, "poly_exmpl.json")
+EXCEL_FILE         = os.path.join(PROJECT_ROOT, "JSON.xlsx")
+DATES_FILE         = os.path.join(PROJECT_ROOT, "created_date.json")
 
+# Учётные данные и Google Sheets
+CREDENTIALS_FILE  = os.path.join(PROJECT_ROOT, "credentials.json")
+GOOGLE_SHEET_URL  = (
+    "https://docs.google.com/spreadsheets/d/"
+    "1iOvPkp32V7UNtiSTlWDYqpjRRc14G6GOnf1eYWzxDmA/edit?gid=0#gid=0"
+)
 
-orders = [['G.algorithm2(eqs, Monom.TOPdeglex)', 'Monom.TOPdeglex'] , ['G.algorithm2(eqs, Monom.TOPlex)', 'Monom.TOPlex']]
+# Порядки мономов, которые используются при вычислении
+MONOMIAL_ORDERS = [
+    ("G.algorithm2(eqs, Monom.TOPdeglex)", Monom.TOPdeglex),
+    ("G.algorithm2(eqs, Monom.TOPlex)",    Monom.TOPlex),
+]
 
+# Название устройства для описания времени вычислений
+DEVICE_LABEL = "MSI"
 
+# Название листа Excel для результатов
+EXCEL_SHEET_NAME = "From JSON"
 
-credentials_path = 'credentials.json'  # Учетные данные Google API
-google_sheet_name = 'https://docs.google.com/spreadsheets/d/1iOvPkp32V7UNtiSTlWDYqpjRRc14G6GOnf1eYWzxDmA/edit?gid=0#gid=0'  # Имя таблицы на Google Диске
+# Столбцы результирующей таблицы Excel
+EXCEL_COLUMNS = [
+    "Task ID",
+    "Сложность по переменным",
+    "Количество переменных",
+    "Сложность по степени полиномов",
+    "Сложность по требованию к памяти",
+    "Сложность по времени вычислений",
+    "Время вычислений",
+    "Объем вычислений",
+]

@@ -1,0 +1,68 @@
+{
+    "taskId": "el44",
+    "name": "Н/Д",
+    "description": "Н/Д",
+    "structuralComplexity": {
+        "systemDimension": {
+            "variableCount": 9,
+            "complexity": "big system",
+            "description": "Н/Д"
+        },
+        "polynomialDegree": {
+            "type": "Н/Д",
+            "maxDegree": "Н/Д",
+            "complexity": "Н/Д",
+            "description": "Н/Д"
+        },
+        "equationSystem": {
+            "equationCount": "Н/Д",
+            "description": "Н/Д"
+        },
+        "coefficients": {
+            "type": "Н/Д",
+            "rangeMin": "Н/Д",
+            "rangeMax": "Н/Д",
+            "description": "Н/Д"
+        },
+        "hasSymmetry": {
+            "symmetric": false,
+            "symmetryType": "Н/Д",
+            "description": "Н/Д"
+        }
+    },
+    "computationalCharacteristics": {
+        "computationTime": {
+            "value": "Н/Д",
+            "unit": "sec",
+            "complexity": "Н/Д",
+            "description": "Среднее время вычисления базиса Грёбнера на MSI"
+        },
+        "intermediateCalculations": {
+            "volume": "Н/Д",
+            "unit": "Н/Д",
+            "complexity": "Н/Д",
+            "description": "Объем промежуточных вычислений при построении базиса"
+        },
+        "memoryRequirements": {
+            "value": "Н/Д",
+            "unit": "Н/Д",
+            "description": "Пиковое использование памяти во время вычислений"
+        },
+        "groebnerBasisReduction": {
+            "complexity": "Н/Д",
+            "description": "Н/Д"
+        }
+    },
+    "thematicClassification": {
+        "mainCategory": "Н/Д",
+        "subCategories": "Н/Д",
+        "tags": [],
+        "description": "Н/Д"
+    },
+    "metadata": {
+        "createdAt": "Н/Д",
+        "updatedAt": "2026-02-18T11:41:33.860888Z",
+        "author": "Н/Д",
+        "version": "Н/Д"
+    }
+}
