@@ -9,8 +9,12 @@ PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # Папки ввода/вывода
 INPUT_DIR        = os.path.join(PROJECT_ROOT, "input")
+INPUT2_DIR       = os.path.join(PROJECT_ROOT, "input2")
 OUTPUT_DIR       = os.path.join(PROJECT_ROOT, "output")
 SITE_DIR         = os.path.join(PROJECT_ROOT, "site")
+
+# Файл с порядком обработки задач из input2 (одно имя задачи на строку, без расширения)
+ORDER_FILE       = os.path.join(INPUT2_DIR, "order.txt")
 
 # Файлы данных
 POLY_EXAMPLES_FILE = os.path.join(PROJECT_ROOT, "poly_exmpl.json")

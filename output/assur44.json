@@ -1,7 +1,7 @@
 {
     "taskId": "assur44",
-    "name": "Н/Д",
-    "description": "Н/Д",
+    "name": "mechanisms",
+    "description": "the Assur group (4.4)",
     "structuralComplexity": {
         "systemDimension": {
             "variableCount": 8,
@@ -9,13 +9,13 @@
             "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "Н/Д",
+            "type": "higher",
             "maxDegree": "Н/Д",
-            "complexity": "Н/Д",
+            "complexity": "big system",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": "Н/Д",
+            "equationCount": -1,
             "description": "Н/Д"
         },
         "coefficients": {
@@ -32,20 +32,20 @@
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": "Н/Д",
+            "value": 10,
             "unit": "sec",
-            "complexity": "Н/Д",
+            "complexity": "medium system",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
             "volume": "Н/Д",
-            "unit": "Н/Д",
+            "unit": "MB",
             "complexity": "Н/Д",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
             "value": "Н/Д",
-            "unit": "Н/Д",
+            "unit": "MB",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
@@ -60,8 +60,8 @@
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "Н/Д",
-        "updatedAt": "2026-02-18T11:41:24.302741Z",
+        "createdAt": "2026-03-14T17:06:50.111286Z",
+        "updatedAt": "2026-03-18T23:09:57.573483Z",
         "author": "Н/Д",
         "version": "Н/Д"
     }

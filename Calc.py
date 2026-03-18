@@ -121,10 +121,12 @@ def intermediate_calc_complexity(value) -> str:
     return "big system"
 
 
-def groebner_basis_reduction(basis_size: int, max_degree: int) -> tuple[str, str]:
+def groebner_basis_reduction(basis_size, max_degree) -> tuple[str, str]:
     """
     Возвращает (описание, сложность) редукции базиса Грёбнера.
     """
+    if basis_size == "Н/Д" or max_degree == "Н/Д":
+        return "Н/Д", "Н/Д"
     if basis_size <= 2 or max_degree <= 2:
         complexity    = "low"
         description   = f"Редукция требует малых вычислительных ресурсов, базис содержит {basis_size} полиномов"
@@ -137,10 +139,17 @@ def groebner_basis_reduction(basis_size: int, max_degree: int) -> tuple[str, str
     return description, complexity
 
 
-def thematic_classification(max_degree: int, polynomials: list) -> dict:
+def thematic_classification(max_degree, polynomials: list) -> dict:
     """
     Возвращает словарь тематической классификации системы.
     """
+    if max_degree == "Н/Д":
+        return {
+            "mainCategory":  "Н/Д",
+            "subCategories": "Н/Д",
+            "tags":          [],
+            "description":   "Н/Д",
+        }
     if max_degree > 3:
         main_category = "mathematicalPhysics"
         sub_category  = "Н/Д"
