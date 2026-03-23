@@ -14,12 +14,12 @@ import os
 import sympy as sp
 from memory_profiler import memory_usage
 
-from config import (
+from Config import (
     INPUT_DIR, INPUT2_DIR, ORDER_FILE,
     OUTPUT_DIR, POLY_EXAMPLES_FILE,
     EXCEL_FILE, DATES_FILE, CREDENTIALS_FILE, GOOGLE_SHEET_URL, DEVICE_LABEL,
 )
-from calc import (
+from Calc import (
     get_max_degree, get_min_max_degrees,
     coefficient_type, is_symmetric_ideal, get_or_create_date,
 )

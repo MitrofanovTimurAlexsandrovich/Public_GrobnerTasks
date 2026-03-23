@@ -1,0 +1,21 @@
+"""
+Точка входа для графического интерфейса GINV.
+
+Запуск:
+    python app.py
+"""
+import sys
+from PyQt6.QtWidgets import QApplication
+from main_window import MainWindow
+
+
+def main() -> None:
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")          # современный кроссплатформенный стиль
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
