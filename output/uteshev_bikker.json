@@ -9,19 +9,19 @@
             "description": "Н/Д"
         },
         "polynomialDegree": {
-            "type": "Н/Д",
-            "maxDegree": "Н/Д",
-            "complexity": "Н/Д",
+            "type": "higher",
+            "maxDegree": 7,
+            "complexity": "big system",
             "description": "Н/Д"
         },
         "equationSystem": {
-            "equationCount": "Н/Д",
+            "equationCount": 17,
             "description": "Н/Д"
         },
         "coefficients": {
-            "type": "Н/Д",
-            "rangeMin": "Н/Д",
-            "rangeMax": "Н/Д",
+            "type": "integer",
+            "rangeMin": 2,
+            "rangeMax": 7,
             "description": "Н/Д"
         },
         "hasSymmetry": {
@@ -32,36 +32,38 @@
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": "Н/Д",
+            "value": 1.2129616737365723,
             "unit": "sec",
-            "complexity": "Н/Д",
+            "complexity": "medium system",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": "Н/Д",
-            "unit": "Н/Д",
-            "complexity": "Н/Д",
+            "volume": 121.1484375,
+            "unit": "MB",
+            "complexity": "medium system",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": "Н/Д",
-            "unit": "Н/Д",
+            "value": 121.1484375,
+            "unit": "MB",
             "description": "Пиковое использование памяти во время вычислений"
         },
         "groebnerBasisReduction": {
-            "complexity": "Н/Д",
-            "description": "Н/Д"
+            "complexity": "high",
+            "description": "Редукция требует больших вычислительных ресурсов, базис содержит 17 полиномов"
         }
     },
     "thematicClassification": {
-        "mainCategory": "Н/Д",
+        "mainCategory": "mathematicalPhysics",
         "subCategories": "Н/Д",
-        "tags": [],
+        "tags": [
+            "nonlinear"
+        ],
         "description": "Н/Д"
     },
     "metadata": {
-        "createdAt": "Н/Д",
-        "updatedAt": "2026-02-18T11:41:53.332941Z",
+        "createdAt": "2026-03-25T15:38:31.885794Z",
+        "updatedAt": "2026-04-15T13:22:36.015028Z",
         "author": "Н/Д",
         "version": "Н/Д"
     }
