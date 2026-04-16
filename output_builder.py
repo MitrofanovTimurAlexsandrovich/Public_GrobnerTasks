@@ -3,7 +3,7 @@
 """
 from datetime import datetime
 
-from Calc import (
+from calc import (
     var_count_complexity,
     polynomial_degree_data,
     computation_time_complexity,

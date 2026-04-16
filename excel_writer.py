@@ -4,7 +4,7 @@
 import os
 import pandas as pd
 
-from Config import EXCEL_COLUMNS, EXCEL_SHEET_NAME
+from config import EXCEL_COLUMNS, EXCEL_SHEET_NAME
 
 
 def upsert_row(file_path: str, row: list, sheet_name: str = EXCEL_SHEET_NAME) -> None:

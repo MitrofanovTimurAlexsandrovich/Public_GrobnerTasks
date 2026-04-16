@@ -32,19 +32,19 @@
     },
     "computationalCharacteristics": {
         "computationTime": {
-            "value": 0.26130247116088867,
+            "value": 0.24504995346069336,
             "unit": "sec",
             "complexity": "small system",
             "description": "Среднее время вычисления базиса Грёбнера на MSI"
         },
         "intermediateCalculations": {
-            "volume": 120.5234375,
+            "volume": 244.19140625,
             "unit": "MB",
             "complexity": "medium system",
             "description": "Объем промежуточных вычислений при построении базиса"
         },
         "memoryRequirements": {
-            "value": 120.5234375,
+            "value": 244.19140625,
             "unit": "MB",
             "description": "Пиковое использование памяти во время вычислений"
         },
@@ -64,7 +64,7 @@
     },
     "metadata": {
         "createdAt": "2026-03-25T14:48:40.697434Z",
-        "updatedAt": "2026-03-27T07:12:14.850610Z",
+        "updatedAt": "2026-04-16T07:08:44.112703Z",
         "author": "Н/Д",
         "version": "Н/Д"
     }
