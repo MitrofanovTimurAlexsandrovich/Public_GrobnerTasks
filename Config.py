@@ -24,8 +24,8 @@ DATES_FILE         = os.path.join(PROJECT_ROOT, "created_date.json")
 # Учётные данные и Google Sheets
 CREDENTIALS_FILE  = os.path.join(PROJECT_ROOT, "credentials.json")
 GOOGLE_SHEET_URL  = (
-    "https://docs.google.com/spreadsheets/d/"
-    "1iOvPkp32V7UNtiSTlWDYqpjRRc14G6GOnf1eYWzxDmA/edit?gid=0#gid=0"
+    "https://docs.google.com/"
+    ""
 )
 
 # Порядки мономов, которые используются при вычислении
@@ -35,7 +35,7 @@ MONOMIAL_ORDERS = [
 ]
 
 # Название устройства для описания времени вычислений
-DEVICE_LABEL = "MSI"
+DEVICE_LABEL = "-"
 
 # Название листа Excel для результатов
 EXCEL_SHEET_NAME = "From JSON"
